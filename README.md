@@ -13,4 +13,7 @@ Vídeo utilizado para implementar o raycasting: https://www.youtube.com/watch?v=
 
 25/11/2026
 Adicionado colisão entre o player e as paredes
-```
+
+29/11/2026
+Adicionado o algoritmo A* do monstro
+Vídeo utilizado para implementar o A*: https://www.youtube.com/watch?v=fTtYzHfGlyk&t=4198s
