@@ -75,4 +75,25 @@ class Monster:
             elif map.grid[vizinho[0]][vizinho[1]] == 0:
                 vizinhos.append(vizinho)
         return vizinhos
-            
+    def movimentar(self, player, map, tilesize, dt):
+        caminho = self.encontrar_player(player, map, tilesize)
+        casa_atual = (int(self.y//tilesize), int(self.x//tilesize))
+        proxima_casa = caminho.get(casa_atual)
+        if proxima_casa is None:
+            return
+        caminho_casa = (proxima_casa[1]*tilesize+tilesize//2, proxima_casa[0]*tilesize+tilesize//2)
+        dx = (caminho_casa[0] - self.x)
+        dy = (caminho_casa[1] - self.y)
+        distancia = math.sqrt(dx**2 + dy**2)
+        if distancia == 0:
+            return
+        vetor = (dx/distancia,dy/distancia)
+        passo = min(self.velocidade*dt, distancia)
+        deslocamento_x = vetor[0] * passo
+        deslocamento_y = vetor[1] * passo
+        #colisões
+        if not map.has_wall_at(self.x + deslocamento_x, self.y):
+            self.x += deslocamento_x
+
+        if not map.has_wall_at(self.x, self.y + deslocamento_y):
+            self.y += deslocamento_y    
