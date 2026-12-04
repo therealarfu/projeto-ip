@@ -4,7 +4,7 @@ from map import Map
 from player import Player
 from raycaster import RayCaster
 
-player = Player(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2)
+player = Player((COLS // 2 + 0.5) * TILESIZE, (ROWS // 2 + 0.5) * TILESIZE)
 map = Map()
 screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 clock = pygame.time.Clock()

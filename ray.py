@@ -44,7 +44,7 @@ class Ray:
         ya = TILESIZE if self.is_facing_down else -TILESIZE
         xa = ya / math.tan(self.rayAngle)
 
-        while 0 <= next_horizontal_x <= WINDOW_WIDTH and 0 <= next_horizontal_y <= WINDOW_HEIGHT:
+        while 0 <= next_horizontal_x < MAP_WIDTH and 0 <= next_horizontal_y < MAP_HEIGHT:
             if self.map.has_wall_at(next_horizontal_x, next_horizontal_y):
                 found_horizontal_wall = True
                 horizontal_hit_x = next_horizontal_x
@@ -72,7 +72,7 @@ class Ray:
 
         xa = TILESIZE if self.is_facing_right else -TILESIZE
         ya = xa * math.tan(self.rayAngle)
-        while 0 <= next_vertical_x <= WINDOW_WIDTH and 0 <= next_vertical_y <= WINDOW_HEIGHT:
+        while 0 <= next_vertical_x < MAP_WIDTH and 0 <= next_vertical_y < MAP_HEIGHT:
             if self.map.has_wall_at(next_vertical_x, next_vertical_y):
                 found_vertical_wall = True 
                 vertical_hit_x = next_vertical_x
