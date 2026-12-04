@@ -23,7 +23,5 @@ while True:
 
     screen.fill((0, 0, 0))
     raycaster.render(screen)
-    raycaster.render(screen)
     hud.desenhar_hud(screen, hud.pegou, hud.coloridos, hud.silhuetas, hud.moedas)
-    pygame.display.update()
     pygame.display.update()
