@@ -13,4 +13,7 @@ Vídeo utilizado para implementar o raycasting: https://www.youtube.com/watch?v=
 
 25/11/2026
 Adicionado colisão entre o player e as paredes
+
+03/12/2026
+Adicionado Texturas, Iluminação, novo mapa de fase 1, resolução aumentada
 ```
