@@ -7,6 +7,7 @@ class Monster:
     def __init__(self, x,y):
         self.x = x
         self.y = y
+        self.radius = 3
         self.velocidade = 80
     def encontrar_player(self, player, map, tilesize):
         start = (int(self.y//tilesize), int(self.x//tilesize))
@@ -25,9 +26,7 @@ class Monster:
         fila = PriorityQueue()
         item = (f_score[start], self.h_score(start, goal), start)
         fila.put(item)
-        #enquanto existirem casas para explorar ele continua
         while not fila.empty():
-            #retira a casa para analisar.
             casa = fila.get()[2]
             if casa == goal:
                 break
@@ -39,14 +38,11 @@ class Monster:
                     f_score[vizinho] = novo_F
                     g_score[vizinho] = novo_G
                     fila.put((novo_F, self.h_score(vizinho, goal), vizinho))
-                    # Constrói o caminho do player até o monstro
                     caminho[vizinho] = casa
-        #se nn tiver um caminho possível até o jogador ele evita o erro.
         if casa != goal:
             return {}
         caminho_final = {}
         casa_analisada = goal
-        # Percorre o caminho inverso do jogador até o monstro.
         while casa_analisada != start:
             caminho_final[caminho[casa_analisada]] = casa_analisada
             casa_analisada = caminho[casa_analisada]
@@ -76,12 +72,16 @@ class Monster:
                 vizinhos.append(vizinho)
         return vizinhos
     def movimentar(self, player, map, tilesize, dt):
+        casa_player = (int(player.y//tilesize), int(player.x//tilesize))
         caminho = self.encontrar_player(player, map, tilesize)
         casa_atual = (int(self.y//tilesize), int(self.x//tilesize))
-        proxima_casa = caminho.get(casa_atual)
-        if proxima_casa is None:
-            return
-        caminho_casa = (proxima_casa[1]*tilesize+tilesize//2, proxima_casa[0]*tilesize+tilesize//2)
+        if casa_atual == casa_player:
+            caminho_casa = (player.x,player.y)
+        else:
+            proxima_casa = caminho.get(casa_atual)
+            if proxima_casa is None:
+                return
+            caminho_casa = (proxima_casa[1]*tilesize+tilesize//2, proxima_casa[0]*tilesize+tilesize//2)
         dx = (caminho_casa[0] - self.x)
         dy = (caminho_casa[1] - self.y)
         distancia = math.sqrt(dx**2 + dy**2)
@@ -97,3 +97,12 @@ class Monster:
 
         if not map.has_wall_at(self.x, self.y + deslocamento_y):
             self.y += deslocamento_y    
+
+    def capturou_player(self, player):
+        dx1 = (self.x - player.x)
+        dy1 = (self.y - player.y)
+        distancia = math.sqrt(dx1**2 + dy1**2)
+        derrota = False
+        if distancia <= player.radius + self.radius:
+            derrota = True
+        return derrota
