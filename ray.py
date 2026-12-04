@@ -23,6 +23,7 @@ class Ray:
         self.wall_hit_y = 0
 
         self.distance = 0
+        self.wall_type = 1
 
     def cast(self):
         found_horizontal_wall = False
@@ -87,11 +88,14 @@ class Ray:
         if horizontal_distance < vertical_distance:
             self.wall_hit_x = horizontal_hit_x
             self.wall_hit_y = horizontal_hit_y
+            self.hit_vertical = False
             self.color = 160
         else:
             self.wall_hit_x = vertical_hit_x
             self.wall_hit_y = vertical_hit_y
+            self.hit_vertical = True
             self.color = 255
+        self.wall_type = self.map.wall_type_at(self.wall_hit_x, self.wall_hit_y)
         self.distance = min(horizontal_distance, vertical_distance) * math.cos(self.player.rotationAngle - self.rayAngle)
         self.color *= (LIGHT_LEVEL / self.distance)
         if self.color > 255:
