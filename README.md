@@ -24,9 +24,10 @@ Vídeo utilizado para implementar o A*: https://www.youtube.com/watch?v=fTtYzHfG
 Adicionado a movimentação do monstro atrás do player
 Adicionado teste 2d para visualização.
 
+03/12/2026
+Adicionado Texturas, Iluminação, novo mapa de fase 1, resolução aumentada
+
 04/12
 Adicionado a identificação de colisão entre monstro/player
 teste 2d atualizado para visualização.
-03/12/2026
-Adicionado Texturas, Iluminação, novo mapa de fase 1, resolução aumentada
-```
+
