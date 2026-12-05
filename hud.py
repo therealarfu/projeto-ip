@@ -1,0 +1,221 @@
+#================== FASE 0: comeco do hud ====================
+import pygame
+from settings import WINDOW_WIDTH,  WINDOW_HEIGHT
+pygame.init()
+COR_DE_FUNDO = (30,30,40)  # cor de fundo, a gente pode trocar dps
+rodando=True
+ESCALA = WINDOW_WIDTH // 480  # 1 na janela pequena, 2 na janela nova (960x640)
+#=================== FASE 1: fontes e cores ==================
+
+fonte = pygame.font.SysFont('consolas', 20 * ESCALA, bold=True)
+fonte_grande = pygame.font.SysFont('consolas', 36 * ESCALA, bold=True)
+BRANCO = (235,235,240)
+
+#================= FASE 2: funcao texto() ==================
+def texto(tela, mensagem, fonte, cor, centro):
+    imagem = fonte.render(mensagem, True, cor)
+    retangulo = imagem.get_rect(center=centro)
+    tela.blit(imagem, retangulo)
+#================ FASE 3: barrinha===================
+ROXO_ESCURO = (35,20,50)
+ROXO = (120, 70 , 170)
+
+BARRA_X = 10 * ESCALA
+BARRA_Y = WINDOW_HEIGHT - 58 * ESCALA
+BARRA_LARGURA = 162 * ESCALA
+BARRA_ALTURA = 50 * ESCALA
+
+def desenhar_barra(tela):
+    caixa = (BARRA_X, BARRA_Y, BARRA_LARGURA, BARRA_ALTURA)
+    pygame.draw.rect(tela, ROXO_ESCURO, caixa, border_radius=8 * ESCALA) # retangulo com a borda arredondada
+    pygame.draw.rect(tela, ROXO, caixa, 2 * ESCALA, border_radius=8 * ESCALA) # aqui é só a borda, como se fosse um contorno 
+
+#================= FASE 4: itens pegos==================
+CINZA = (90,90,90)
+pegou = [False, False, False]
+def teclas_itens(evento):    # essa função basicamente preenche  lista com true se vc pegou o coletavel
+    if evento.key == pygame.K_1:
+        pegou[0] = True
+    if evento.key == pygame.K_2:
+        pegou[1] = True
+    if evento.key == pygame.K_3:
+        pegou[2] = True
+    if evento.key == pygame.K_r:  ## se nao pegar nada cria um lista com tudo falso dnv 
+        for i in range(3):
+            pegou[i]=False
+     
+#===================== FASE 5 : IMAGENS E SILHEUTAS=============
+def item_de_teste(cor):
+    img = pygame.Surface((40,40) ,pygame.SRCALPHA) #cria uma imagem vazia de 40 por 40. O SRCALPHA faz o fundo ser transparente
+    pygame.draw.circle(img, cor, (20,20) , 18 )
+    pygame.draw.rect(img, cor, (16,0,8,10))
+    return img 
+def fazer_silhueta(img):
+    mascara = pygame.mask.from_surface(img)
+    return mascara.to_surface(setcolor=(90,90,90,255) , unsetcolor=(0,0,0,0))
+def desenhar_itens(tela, pegou, coloridos, silhuetas):
+    for i in range (3):
+        x = BARRA_X + (10 + i * 50) * ESCALA
+        y = BARRA_Y + 5 * ESCALA
+        if pegou[i]:
+            tela.blit(coloridos[i], (x,y))
+        else:
+            tela.blit(silhuetas[i], (x,y))
+#===================== FASE 6: ITENS DE CADA FASE==========================
+FASES = ["CAD" , "SD" , "MD", "IP"]
+CORES_POR_FASE = [
+    [(230, 230, 230), (80, 170, 255), (200, 140, 80)],   # CAD: celular, computador, livro
+    [(80, 170, 255), (120, 220, 140), (255, 120, 120)],  # SD: AND, OR, NOT
+    [(250, 220, 120), (180, 140, 255), (220, 40, 40)],   # MD: Tablito, 41, Santa Cruz
+    [(200, 200, 210), (240, 240, 240), (60, 140, 230)],  # IP: teclado, GitHub, VS Code
+]
+
+
+def carregar_fase(numero):
+    imagens = []
+    sombras = []
+    for cor in CORES_POR_FASE[numero]:
+        img = item_de_teste(cor)
+        img = pygame.transform.scale(img, (40 * ESCALA, 40 * ESCALA))  # aumenta o item junto com a janela
+        imagens.append(img)
+        sombras.append(fazer_silhueta(img))
+    return imagens, sombras
+fase = 0 
+coloridos, silhuetas = carregar_fase(fase)
+def proxima_fase():
+    global fase, coloridos, silhuetas
+    fase = fase + 1
+    coloridos, silhuetas = carregar_fase(fase)
+    for i in range(3):
+        pegou[i] = False
+
+#================= FASE 7: MOEDAS=================
+DOURADO = (255, 200, 60)
+moedas = 0 
+
+def teclas_moedas(evento):
+    global moedas
+    if evento.key == pygame.K_m:
+        moedas += 1 
+def desenhar_moedas(tela, moedas):
+    moeda_x = WINDOW_WIDTH - 60 * ESCALA
+    pygame.draw.circle (tela, DOURADO, (moeda_x, 20 * ESCALA), 8 * ESCALA)
+    imagem_moedas = fonte.render('x ' + str(moedas), True, BRANCO)
+    tela.blit(imagem_moedas , (moeda_x + 14 * ESCALA, 10 * ESCALA))
+
+#================== FASE 8 : MENU=================
+VERDE_FANTASMA = (140, 255, 170)
+estado = 'menu'
+opcao = 0 
+def desenhar_menu(tela , opcao):
+    tela.fill(ROXO_ESCURO)
+    texto(tela , 'ESCAPE-CIN FOR CAPAZ', fonte_grande , VERDE_FANTASMA, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//3))
+    opcoes = ['JOGAR' , 'SAIR']
+    for i in range(2):
+        y = WINDOW_HEIGHT//2 + (20 + i * 40) * ESCALA
+        if i == opcao:
+            texto(tela, '> ' + opcoes[i] + ' <', fonte , DOURADO, (WINDOW_WIDTH//2 , y))
+        else:
+            texto(tela, opcoes[i], fonte, CINZA, (WINDOW_WIDTH//2 , y))
+def teclas_menu(evento):
+    global opcao, estado, rodando 
+    if evento.key == pygame.K_UP or evento.key == pygame.K_DOWN:
+        opcao= 1 - opcao 
+    if evento.key == pygame.K_RETURN:
+        if opcao == 0:
+            estado = 'jogando'
+        else:
+            rodando = False
+
+#=================== FASE 9: TELAS==================
+VERMELHO = (220, 40 , 60 )
+def escurecer (tela):
+    camada = pygame.Surface ((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+    camada.fill((0,0,0,180))
+    tela.blit(camada , (0,0))
+
+def desenhar_fase_concluida( tela, fase ):
+     escurecer (tela)
+     texto (tela , 'FASE ' + FASES[fase] + ' CONCLUÍDA!', fonte_grande , VERDE_FANTASMA, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 15 * ESCALA))
+     texto (tela , 'ENTER para continuar' , fonte, BRANCO, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 + 30 * ESCALA))
+def desenhar_vitoria(tela):
+    escurecer(tela)
+    texto(tela, 'VOCÊ ESCAPOU!' ,fonte_grande, DOURADO, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 30 * ESCALA))
+    texto(tela, "ENTER para voltar ao menu", fonte, BRANCO, (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 + 30 * ESCALA))
+def desenhar_derrota(tela):
+    escurecer(tela)
+    texto(tela, 'VOCÊ FOI PEGO!', fonte_grande, VERMELHO , (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 15 * ESCALA))
+
+def desenhar_telas(tela, estado, fase):
+    if estado == 'fase_concluida':
+        desenhar_fase_concluida(tela, fase)
+    elif estado == 'vitoria':
+        desenhar_vitoria(tela)
+    elif estado == 'derrota':
+        desenhar_derrota(tela)
+
+def conferir_fim_de_fase():
+    global estado
+    if estado == 'jogando' and all(pegou):
+        if fase == len(FASES) - 1:
+            estado='vitoria'
+        else:
+            estado = 'fase_concluida'
+
+def teclas_monstro(evento):
+    global estado 
+    if evento.key == pygame.K_p:
+        estado = 'derrota'
+
+def reiniciar_jogo ():
+    global fase, coloridos, silhuetas , moedas , estado 
+    fase = 0 
+    coloridos, silhuetas = carregar_fase(fase)
+    for i in range(3):
+        pegou[i] = False
+    moedas = 0 
+    estado = 'menu'
+
+def teclas_telas (evento):
+    global estado 
+    if evento.key == pygame.K_RETURN:
+        if estado == 'fase_concluida':
+            proxima_fase()
+            estado  = 'jogando'
+        else:
+            reiniciar_jogo()
+
+#============= FASE 10 : pra gnt =============
+def desenhar_hud(tela, pegou, coloridos, silhuetas, moedas):
+    desenhar_barra(tela)
+    desenhar_itens(tela, pegou, coloridos, silhuetas)
+    desenhar_moedas(tela, moedas)
+
+
+#==========LOOP===================
+if __name__ == "__main__":  ## vem da fase 10, so roda quando abre o hud.py direto
+    tela = pygame.display.set_mode((WINDOW_WIDTH,WINDOW_HEIGHT))
+    relogio = pygame.time.Clock()
+    while rodando:
+        for evento in pygame.event.get():
+            if evento.type==pygame.QUIT:
+                rodando = False
+            if evento.type== pygame.KEYDOWN:
+                if estado=="menu":
+                    teclas_menu(evento) ## vem da fase 8
+                elif estado=="jogando":
+                    teclas_itens(evento) ## vem da fase 4
+                    teclas_moedas(evento) ## vem da fase 7
+                    teclas_monstro(evento) ## vem da fase 9
+                else:
+                    teclas_telas(evento) ## vem da fase 9
+        conferir_fim_de_fase() ## vem da fase 9
+        if estado=="menu":
+            desenhar_menu(tela, opcao) ## vem da fase 8
+        else:
+            tela.fill(COR_DE_FUNDO)
+            desenhar_hud(tela, pegou, coloridos, silhuetas, moedas) ## vem da fase 10
+            desenhar_telas(tela, estado, fase) ## vem da fase 9
+        pygame.display.flip()
+        relogio.tick(60)
+    pygame.quit()

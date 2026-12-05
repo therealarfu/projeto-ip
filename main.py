@@ -3,8 +3,9 @@ from settings import *
 from map import Map
 from player import Player
 from raycaster import RayCaster
+import hud 
 
-player = Player(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2)
+player = Player((COLS // 2 + 0.5) * TILESIZE, (ROWS // 2 + 0.5) * TILESIZE)
 map = Map()
 screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 clock = pygame.time.Clock()
@@ -22,4 +23,5 @@ while True:
 
     screen.fill((0, 0, 0))
     raycaster.render(screen)
+    hud.desenhar_hud(screen, hud.pegou, hud.coloridos, hud.silhuetas, hud.moedas)
     pygame.display.update()

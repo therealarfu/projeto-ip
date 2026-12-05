@@ -6,7 +6,11 @@ from settings import *
 
 pygame.init()
 
-screen = pygame.display.set_mode((COLS * TILESIZE, ROWS * TILESIZE))
+screen = pygame.display.set_mode((800, 800))
+
+superficie_mapa = pygame.Surface(
+    (COLS * TILESIZE, ROWS * TILESIZE)
+)
 pygame.display.set_caption("Teste de captura do jogador")
 
 clock = pygame.time.Clock()
@@ -14,8 +18,8 @@ fonte = pygame.font.Font(None, 64)
 fonte_menor = pygame.font.Font(None, 24)
 
 mapa = Map()
-player = Player(112, 48)
-monstro = Monster(48, 208)
+player = Player(6.5 * TILESIZE, 5.5 * TILESIZE)
+monstro = Monster(2.5 * TILESIZE, 2.5 * TILESIZE)
 
 running = True
 derrota = False
@@ -30,8 +34,8 @@ while running:
         # Reinicia o teste ao pressionar R
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_r and derrota:
-                player = Player(112, 48)
-                monstro = Monster(48, 208)
+                player = Player(6.5 * TILESIZE, 5.5 * TILESIZE)
+                monstro = Monster(2.5 * TILESIZE, 2.5 * TILESIZE)
                 derrota = False
 
     if not derrota:
@@ -58,17 +62,24 @@ while running:
         screen.blit(reiniciar, reiniciar_rect)
 
     else:
-        screen.fill((0, 0, 0))
-        mapa.render(screen)
-        player.render(screen)
+        superficie_mapa.fill((0, 0, 0))
+
+        mapa.render(superficie_mapa)
+        player.render(superficie_mapa)
 
         pygame.draw.circle(
-            screen,
+            superficie_mapa,
             (150, 0, 255),
             (int(monstro.x), int(monstro.y)),
-            monstro.radius
+            max(monstro.radius, 10)
         )
 
+        mapa_redimensionado = pygame.transform.scale(
+            superficie_mapa,
+            screen.get_size()
+        )
+
+        screen.blit(mapa_redimensionado, (0, 0))
     pygame.display.flip()
 
 pygame.quit()

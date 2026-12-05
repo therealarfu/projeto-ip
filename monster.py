@@ -65,7 +65,7 @@ class Monster:
             if (vizinho[0] < 0 or vizinho[0] > (len(map.grid)) -1) or (vizinho[1] < 0 or vizinho[1] > len(map.grid[0]) - 1):
                 continue
             #se encontrar parede ele ignora
-            elif map.grid[vizinho[0]][vizinho[1]] == 1:
+            elif map.grid[vizinho[0]][vizinho[1]] != 0:
                 continue
             #se for um caminho valido ele guarda
             elif map.grid[vizinho[0]][vizinho[1]] == 0:
