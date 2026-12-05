@@ -109,7 +109,10 @@ estado = 'menu'
 opcao = 0 
 def desenhar_menu(tela , opcao):
     tela.fill(ROXO_ESCURO)
-    texto(tela , 'ESCAPE-CIN FOR CAPAZ', fonte_grande , VERDE_FANTASMA, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//3))
+    texto(tela, 'COLETE E CORRA', fonte_grande, VERDE_FANTASMA,
+      (WINDOW_WIDTH//2, WINDOW_HEIGHT//3))
+    texto(tela, 'Não é trivial', fonte, BRANCO,
+      (WINDOW_WIDTH//2, WINDOW_HEIGHT//3 + 60))
     opcoes = ['JOGAR' , 'SAIR']
     for i in range(2):
         y = WINDOW_HEIGHT//2 + (20 + i * 40) * ESCALA
