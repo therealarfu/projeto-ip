@@ -91,8 +91,8 @@ while hud.rodando:
                 if event.key == pygame.K_RETURN:
                     # Reinicia os dados do HUD e o estado do jogo
                     hud.reiniciar_jogo()
-                    # Recria as entidades e os renderizadores
-                    player, monstro, raycaster, sprite_renderer = criar_partida()
+                    # Recria as entidades, os renderizadores e os coletáveis
+                    player, monstro, raycaster, sprite_renderer, coletaveis = criar_partida()
     # Atualiza as entidades somente durante a partida
     if hud.estado == "jogando":
         # Movimenta o jogador e o monstro
