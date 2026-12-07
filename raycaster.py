@@ -82,3 +82,68 @@ class RayCaster:
             column.fill((shade, shade, shade), special_flags=pygame.BLEND_RGB_MULT)
 
             screen.blit(column, (i * RES, visible_top))
+    
+    def render_sprites(self, screen, itens):
+        
+        projection_distance = 0.5 * WINDOW_WIDTH / math.tan(0.5 * FOV)
+
+        # 1. Ordena do mais longe para o mais perto (Painter's Algorithm)
+        itens_ordenados = sorted(
+            itens,
+            key = lambda item: math.hypot(item.x - self.player.x, item.y - self.player.y),
+            reverse = True
+            )
+
+        for item in itens_ordenados:
+            dx = item.x - self.player.x
+            dy = item.y - self.player.y
+            dist = math.hypot(dx, dy)
+
+            # calcula o ângulo do item em relação à direção que o jogador olha
+            sprite_angle = math.atan2(dy, dx)
+            delta_angle =  sprite_angle - self.player.rotationAngle
+
+            # normaliza o ângulo para ficar sempre em modulo de pi(-pi até +pi)
+            delta_angle = (delta_angle + math.pi) % (2 * math.pi) - math.pi
+
+            # se estiver muito fora do campo de visão, não precisa densenhar
+            if abs(delta_angle) > FOV / 2+ 0.4:
+                continue
+
+            # distancia perpendicular (evita efeito fisheye, igual nas paredes)
+            perp_dist = dist * math.cos(delta_angle)
+            if perp_dist <= 0.1:
+                continue
+
+            # calcula a posição X e o tamnho do item na tela
+            screen_x = ((delta_angle + FOV / 2) / FOV) * WINDOW_WIDTH
+            proj_wall_h = (WALL_HEIGHT / perp_dist) * projection_distance
+            sprite_h = max(1, int(proj_wall_h * item.altura_escala))
+
+            # evita travamento se o sprite ficar gigante muito colado na câmera
+            if sprite_h > WINDOW_HEIGHT * 3:
+                continue
+
+            orig_w, orig_h = item.sprite.get_size()
+            sprite_w = max(1, int(sprite_h * (orig_w / orig_h)))
+
+            left_x = int(screen_x - sprite_w / 2)
+            top_y = int((WINDOW_HEIGHT - sprite_h) / 2) # para centralizar verticalmente
+
+            # redimensiona e aplica a mesma atenuação de luz das paredes
+            scaled = pygame.transform.scale(item.sprite, (sprite_w, sprite_h))
+            brightness = max(0.15, min(1.0, LIGHT_LEVEL / perp_dist))
+            shade = round(255* brightness)
+            scaled.fill((shade, shade, shade), special_flags=pygame.BLEND_RGB_MULT) 
+
+            # desenha em fatias comparando com o Z-bufer (self.rays)
+            start_ray = max(0, left_x // RES)
+            end_ray = min(NUM_RAYS - 1, (left_x + sprite_w) // RES)
+
+            for ray_idx in range(start_ray, end_ray + 1):
+                if perp_dist < self.rays[ray_idx].distance:
+                    slice_x = ray_idx * RES - left_x
+                    if  0 <= slice_x < sprite_w:
+                         slice_w = min(RES , sprite_w - slice_x)
+                         fatia = scaled.subsurface((slice_x, 0, slice_w, sprite_h))
+                         screen.blit(fatia, (ray_idx * RES, top_y))
