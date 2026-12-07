@@ -23,18 +23,35 @@ class CollectibleManager:
         self.raio_coleta = TILESIZE * 0.6
 
     def update(self, player, hud_module):
+
+        # Percorre todos os coletáveis da fase
         for item in self.itens:
+
+            # Ignora objetos já coletados
             if item.collected:
                 continue
-            
-            dist = math.hypot(player.x - item.x, player.y - item.y) 
-            INDICES_SD = {"AND": 0, "OR": 1, "NOT": 2}
+
+            # Calcula a distância entre o jogador e o objeto
+            dist = math.hypot(
+                player.x - item.x,
+                player.y - item.y
+            )
+
+            # Verifica se o jogador está dentro do raio de coleta
             if dist < self.raio_coleta:
+
+                # Marca o objeto como coletado
                 item.collected = True
-                if item.tipo in INDICES_SD:
-                    hud_module.pegou[INDICES_SD[item.tipo]] = True
+
+                # Registra o objeto no inventário do HUD
+                if item.hud_index is not None:
+                    hud_module.pegou[item.hud_index] = True
+
+                # Incrementa o contador de moedas
                 elif item.tipo == "moeda":
                     hud_module.moedas += item.valor
+
+                # Sistema de stamina ainda não implementado
                 elif item.tipo == "stamina":
                     pass
 
