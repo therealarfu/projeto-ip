@@ -1,8 +1,6 @@
-
 import pygame
 import math
 from settings import *
-
 
 class SpriteRenderer:
     def __init__(self, player,raycaster):
@@ -11,6 +9,13 @@ class SpriteRenderer:
         self.projection_distance = (
             0.5 * WINDOW_WIDTH / math.tan(0.5 * FOV)
         )
+        # Carrega a imagem do monstro preservando a transparência
+        self.image = pygame.image.load("monstro_cad.png").convert_alpha()
+        # Obtém as dimensões originais da imagem
+        self.image_width = self.image.get_width()
+        self.image_height = self.image.get_height()
+        # Calcula a proporção entre largura e altura
+        self.aspect_ratio = self.image_width / self.image_height
 
     def render(self, screen, x, y):
 
@@ -41,49 +46,84 @@ class SpriteRenderer:
             WINDOW_WIDTH / 2
             + lateral / depth * self.projection_distance
         )
-
-        # Dimensoes do sprite
-        sprite_height = int(
-            TILESIZE / depth * self.projection_distance
-        )
-
-        sprite_width = sprite_height // 2
-
-        if sprite_width < 1:
+        # Calcula a altura projetada conforme a profundidade
+        sprite_height = int(TILESIZE / depth * self.projection_distance)
+        # Preserva a proporção original da imagem
+        sprite_width = int(sprite_height * self.aspect_ratio)
+        # Evita renderizar imagens com dimensões inválidas
+        if sprite_width < 1 or sprite_height < 1:
             return
-
         # Posicao do retangulo
         left = int(screen_x - sprite_width / 2)
         top = int(
             WINDOW_HEIGHT / 2 - sprite_height / 2
         )
+        # Calcula os limites da parte visível do sprite
+        visible_left = max(0, left)
+        visible_right = min(WINDOW_WIDTH, left + sprite_width)
+        visible_top = max(0, top)
+        visible_bottom = min(WINDOW_HEIGHT, top + sprite_height)
 
-        # Ignora objetos completamente fora da tela
-        if left + sprite_width <= 0:
+        # Ignora sprites completamente fora da tela
+        if visible_left >= visible_right or visible_top >= visible_bottom:
             return
 
-        if left >= WINDOW_WIDTH:
-            return
+        # Calcula as coordenadas do recorte na imagem original
+        source_left = int(
+            (visible_left - left) * self.image_width / sprite_width
+        )
 
-        # Limites visiveis do sprite
-        start_x = max(0, left)
-        end_x = min(WINDOW_WIDTH, left + sprite_width)
+        source_right = math.ceil(
+            (visible_right - left) * self.image_width / sprite_width
+        )
 
-        # Desenha o sprite em faixas verticais
-        for x in range(start_x, end_x):
+        source_top = int(
+            (visible_top - top) * self.image_height / sprite_height
+        )
 
+        source_bottom = math.ceil(
+            (visible_bottom - top) * self.image_height / sprite_height
+        )
+
+        # Recorta somente a região necessária da imagem original
+        cropped_image = self.image.subsurface(
+            (
+                source_left,
+                source_top,
+                source_right - source_left,
+                source_bottom - source_top
+            )
+        )
+
+        # Redimensiona somente a região visível na tela
+        scaled_image = pygame.transform.scale(
+            cropped_image,
+            (
+                visible_right - visible_left,
+                visible_bottom - visible_top
+            )
+        )
+
+        # Percorre as colunas visíveis do sprite
+        for x in range(visible_left, visible_right):
+
+            # Identifica o raio correspondente à coluna
             ray_index = x // RES
 
-            if ray_index < len(self.raycaster.rays):
+            if 0 <= ray_index < len(self.raycaster.rays):
 
+                # Obtém a profundidade da parede
                 wall_depth = self.raycaster.rays[ray_index].distance
 
-                # Desenha apenas se estiver na frente da parede
+                # Desenha somente se o sprite estiver à frente da parede
                 if depth < wall_depth:
-
-                    pygame.draw.line(
-                        screen,
-                        (200, 30, 50),
-                        (x, top),
-                        (x, top + sprite_height - 1)
+                    screen.blit(
+                        scaled_image,
+                        (x, visible_top),
+                        (
+                            x - visible_left,
+                            0,
+                            1,
+                            scaled_image.get_height()
+                        )
                     )
