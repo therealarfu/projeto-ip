@@ -63,19 +63,22 @@ def desenhar_itens(tela, pegou, coloridos, silhuetas):
             tela.blit(silhuetas[i], (x,y))
 #===================== FASE 6: ITENS DE CADA FASE==========================
 FASES = ["CAD" , "SD" , "MD", "IP"]
-CORES_POR_FASE = [
-    [(230, 230, 230), (80, 170, 255), (200, 140, 80)],   # CAD: celular, computador, livro
-    [(80, 170, 255), (120, 220, 140), (255, 120, 120)],  # SD: AND, OR, NOT
-    [(250, 220, 120), (180, 140, 255), (220, 40, 40)],   # MD: Tablito, 41, Santa Cruz
-    [(200, 200, 210), (240, 240, 240), (60, 140, 230)],  # IP: teclado, GitHub, VS Code
-]
+
+from pathlib import Path
+PASTA_IMAGENS = Path(__file__).parent / 'imagens'  
+ARQUIVOS_POR_FASE = [
+    ['celular.png', 'computador.png', 'livro.png'],     # CAD
+    ['and.png', 'or.png', 'not.png'],                   # SD
+    ['tablito.png', 'primo41.png', 'santacruz.png'],    # MD
+    ['teclado.png', 'github.png', 'vscode.png'],        # IP
+    ]
 
 
 def carregar_fase(numero):
     imagens = []
     sombras = []
-    for cor in CORES_POR_FASE[numero]:
-        img = item_de_teste(cor)
+    for arquivo in ARQUIVOS_POR_FASE[numero]:
+        img = pygame.image.load(str(PASTA_IMAGENS / arquivo))
         img = pygame.transform.scale(img, (40 * ESCALA, 40 * ESCALA))  # aumenta o item junto com a janela
         imagens.append(img)
         sombras.append(fazer_silhueta(img))
