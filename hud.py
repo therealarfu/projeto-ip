@@ -109,7 +109,10 @@ estado = 'menu'
 opcao = 0 
 def desenhar_menu(tela , opcao):
     tela.fill(ROXO_ESCURO)
-    texto(tela , 'ESCAPE-CIN FOR CAPAZ', fonte_grande , VERDE_FANTASMA, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//3))
+    texto(tela, 'COLETE E CORRA', fonte_grande, VERDE_FANTASMA,
+      (WINDOW_WIDTH//2, WINDOW_HEIGHT//3))
+    texto(tela, 'Não é trivial', fonte, BRANCO,
+      (WINDOW_WIDTH//2, WINDOW_HEIGHT//3 + 60))
     opcoes = ['JOGAR' , 'SAIR']
     for i in range(2):
         y = WINDOW_HEIGHT//2 + (20 + i * 40) * ESCALA
@@ -142,9 +145,20 @@ def desenhar_vitoria(tela):
     escurecer(tela)
     texto(tela, 'VOCÊ ESCAPOU!' ,fonte_grande, DOURADO, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 30 * ESCALA))
     texto(tela, "ENTER para voltar ao menu", fonte, BRANCO, (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 + 30 * ESCALA))
+# Exibe a tela de derrota quando o jogador é capturado
 def desenhar_derrota(tela):
+    # Escurece o cenário
     escurecer(tela)
-    texto(tela, 'VOCÊ FOI PEGO!', fonte_grande, VERMELHO , (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 15 * ESCALA))
+    # Exibe a mensagem de derrota
+    texto(
+        tela, 'VOCÊ FOI PEGO!', fonte_grande, VERMELHO,
+        (WINDOW_WIDTH//2, WINDOW_HEIGHT//2 - 15*ESCALA)
+    )
+    # Informa como retornar ao menu inicial
+    texto(
+        tela, 'ENTER para voltar ao menu', fonte, BRANCO,
+        (WINDOW_WIDTH//2, WINDOW_HEIGHT//2 + 30*ESCALA)
+    )
 
 def desenhar_telas(tela, estado, fase):
     if estado == 'fase_concluida':
