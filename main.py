@@ -46,9 +46,18 @@ while hud.rodando:
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
+    # Processa os comandos do teclado conforme o estado do jogo
         if event.type == pygame.KEYDOWN:
+            # Controla as opções do menu inicial
             if hud.estado == "menu":
                 hud.teclas_menu(event)
+            # Permite retornar ao menu após a derrota
+            elif hud.estado == "derrota":
+                if event.key == pygame.K_RETURN:
+                    # Reinicia os dados do HUD e o estado do jogo
+                    hud.reiniciar_jogo()
+                    # Recria as entidades e os renderizadores
+                    player, monstro, raycaster, sprite_renderer = criar_partida()
     if hud.estado == "jogando":
         player.update(dt, map)
         monstro.movimentar(player, map, TILESIZE, dt)
