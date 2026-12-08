@@ -33,5 +33,7 @@ WALL_TEXTURES = {
     11: "wall0118.tga",  # Metal liso: portas seladas decorativas.
     12: "wall0054.tga",  # Aviso: acesso a areas perigosas.
 }
-
+# Configurações do sistema de pontuação
+MOEDAS_POR_FASE = 30
+PONTOS_POR_MOEDA = 10
 
