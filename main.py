@@ -3,9 +3,10 @@ from settings import *
 from map import Map
 from player import Player
 from raycaster import RayCaster
-import hud 
 from sprite_renderer import SpriteRenderer
 from monster import Monster
+from itens.gerador import criar_coletaveis_fase
+import hud
 
 # Inicializa o mapa, a janela e o relógio do jogo
 map = Map()
@@ -32,13 +33,17 @@ def criar_partida():
 
     # Vincula os renderizadores ao novo jogador
     raycaster = RayCaster(player, map)
+
+    # Cria os coletáveis sorteados no mapa
+    coletaveis = criar_coletaveis_fase(map, hud)
+
     sprite_renderer = SpriteRenderer(player, raycaster)
 
-    # Retorna os componentes da nova partida
-    return player, monstro, raycaster, sprite_renderer
+    # Retorna todos os componentes da nova partida
+    return player, monstro, raycaster, sprite_renderer, coletaveis
 
-# Inicializa os componentes do jogo
-player, monstro, raycaster, sprite_renderer = criar_partida()
+# Inicializa as entidades, os renderizadores e os coletáveis
+player, monstro, raycaster, sprite_renderer, coletaveis = criar_partida()
 
 while hud.rodando:
     dt = clock.tick(FPS) / 1000
@@ -46,7 +51,8 @@ while hud.rodando:
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
-    # Processa os comandos do teclado conforme o estado do jogo
+
+        # Processa os comandos do teclado conforme o estado do jogo
         if event.type == pygame.KEYDOWN:
             # Controla as opções do menu inicial
             if hud.estado == "menu":
@@ -56,28 +62,40 @@ while hud.rodando:
                 if event.key == pygame.K_RETURN:
                     # Reinicia os dados do HUD e o estado do jogo
                     hud.reiniciar_jogo()
-                    # Recria as entidades e os renderizadores
-                    player, monstro, raycaster, sprite_renderer = criar_partida()
+                    # Recria as entidades, os renderizadores e os coletáveis
+                    player, monstro, raycaster, sprite_renderer, coletaveis = criar_partida()
+
+    # Atualiza as entidades somente durante a partida
     if hud.estado == "jogando":
+        # Movimenta o jogador e o monstro
         player.update(dt, map)
         monstro.movimentar(player, map, TILESIZE, dt)
+        # Verifica se o monstro capturou o jogador
         if monstro.capturou_player(player):
             hud.estado = "derrota"
             print("Jogador capturado!")
+        else:
+            # Verifica a proximidade e a coleta dos objetos
+            coletaveis.update(player, hud)
+
     if hud.estado == "menu":
         hud.desenhar_menu(screen, hud.opcao)
-
     else:
+        # Calcula os raios e renderiza o cenário
         raycaster.castAllRays()
         screen.fill((0, 0, 0))
         raycaster.render(screen)
+
+        # Renderiza os coletáveis que ainda não foram recolhidos
+        raycaster.render_sprites(screen, coletaveis.ativos())
+
+        # Renderiza o monstro
         sprite_renderer.render(screen, monstro.x, monstro.y)
         hud.desenhar_hud(
             screen, hud.pegou, hud.coloridos,
             hud.silhuetas, hud.moedas
         )
         hud.desenhar_telas(screen, hud.estado, hud.fase)
-
     pygame.display.update()
 
 pygame.quit()

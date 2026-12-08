@@ -17,7 +17,18 @@ class SpriteRenderer:
         # Calcula a proporção entre largura e altura
         self.aspect_ratio = self.image_width / self.image_height
 
-    def render(self, screen, x, y):
+    def render(self, screen, x, y, image=None, altura_escala=1.0):
+
+        # Utiliza a imagem do monstro quando nenhuma imagem é informada
+        if image is None:
+            image = self.image
+
+        # Obtém as dimensões do sprite que será renderizado
+        image_width = image.get_width()
+        image_height = image.get_height()
+
+        # Calcula a proporção original do sprite
+        aspect_ratio = image_width / image_height
 
         # Posicao relativa ao jogador
         dx = x - self.player.x
@@ -46,10 +57,12 @@ class SpriteRenderer:
             WINDOW_WIDTH / 2
             + lateral / depth * self.projection_distance
         )
-        # Calcula a altura projetada conforme a profundidade
-        sprite_height = int(TILESIZE / depth * self.projection_distance)
-        # Preserva a proporção original da imagem
-        sprite_width = int(sprite_height * self.aspect_ratio)
+        # Calcula a altura projetada considerando a escala da entidade
+        sprite_height = int(
+            TILESIZE * altura_escala / depth * self.projection_distance
+        )
+        # Preserva a proporção da imagem recebida
+        sprite_width = int(sprite_height * aspect_ratio)
         # Evita renderizar imagens com dimensões inválidas
         if sprite_width < 1 or sprite_height < 1:
             return
@@ -63,30 +76,24 @@ class SpriteRenderer:
         visible_right = min(WINDOW_WIDTH, left + sprite_width)
         visible_top = max(0, top)
         visible_bottom = min(WINDOW_HEIGHT, top + sprite_height)
-
         # Ignora sprites completamente fora da tela
         if visible_left >= visible_right or visible_top >= visible_bottom:
             return
-
-        # Calcula as coordenadas do recorte na imagem original
+        # Calcula as coordenadas do recorte na imagem recebida
         source_left = int(
-            (visible_left - left) * self.image_width / sprite_width
+            (visible_left - left) * image_width / sprite_width
         )
-
         source_right = math.ceil(
-            (visible_right - left) * self.image_width / sprite_width
+            (visible_right - left) * image_width / sprite_width
         )
-
         source_top = int(
-            (visible_top - top) * self.image_height / sprite_height
+            (visible_top - top) * image_height / sprite_height
         )
-
         source_bottom = math.ceil(
-            (visible_bottom - top) * self.image_height / sprite_height
+            (visible_bottom - top) * image_height / sprite_height
         )
-
-        # Recorta somente a região necessária da imagem original
-        cropped_image = self.image.subsurface(
+        # Recorta somente a região necessária da imagem recebida
+        cropped_image = image.subsurface(
             (
                 source_left,
                 source_top,
@@ -94,7 +101,6 @@ class SpriteRenderer:
                 source_bottom - source_top
             )
         )
-
         # Redimensiona somente a região visível na tela
         scaled_image = pygame.transform.scale(
             cropped_image,
