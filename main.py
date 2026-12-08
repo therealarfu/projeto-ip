@@ -57,8 +57,17 @@ while hud.rodando:
             # Controla as opções do menu inicial
             if hud.estado == "menu":
                 hud.teclas_menu(event)
-            # Controla o retorno ao menu após derrota ou conclusão da fase
-            elif hud.estado in ("derrota", "fase_concluida", "vitoria"):
+            # Passa as falas do diálogo de introdução da fase
+            elif hud.estado == "dialogo":
+                hud.teclas_dialogo(event)
+            # Avança para a próxima fase, passando pelo diálogo dela
+            elif hud.estado == "fase_concluida":
+                if event.key == pygame.K_RETURN:
+                    hud.teclas_telas(event)
+                    # Recria a partida com os coletáveis da nova fase
+                    player, monstro, raycaster, sprite_renderer, coletaveis = criar_partida()
+            # Controla o retorno ao menu após derrota ou vitória
+            elif hud.estado in ("derrota", "vitoria"):
                 if event.key == pygame.K_RETURN:
                     # Reinicia os indicadores e retorna ao menu
                     hud.reiniciar_jogo()
@@ -82,6 +91,8 @@ while hud.rodando:
 
     if hud.estado == "menu":
         hud.desenhar_menu(screen, hud.opcao)
+    elif hud.estado == "dialogo":
+        hud.desenhar_dialogo(screen, hud.fase, hud.fala)
     else:
         # Calcula os raios e renderiza o cenário
         raycaster.castAllRays()

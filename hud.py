@@ -86,11 +86,12 @@ def carregar_fase(numero):
 fase = 0 
 coloridos, silhuetas = carregar_fase(fase)
 def proxima_fase():
-    global fase, coloridos, silhuetas
+    global fase, coloridos, silhuetas, moedas
     fase = fase + 1
     coloridos, silhuetas = carregar_fase(fase)
     for i in range(3):
         pegou[i] = False
+    moedas = 0  # cada fase conta as moedas do zero
 
 #================= FASE 7: MOEDAS=================
 DOURADO = (255, 200, 60)
@@ -152,12 +153,13 @@ def desenhar_menu(tela , opcao):
         else:
             texto(tela, opcoes[i], fonte, CINZA, (WINDOW_WIDTH//2 , y))
 def teclas_menu(evento):
-    global opcao, estado, rodando 
+    global opcao, estado, rodando, fala
     if evento.key == pygame.K_UP or evento.key == pygame.K_DOWN:
         opcao= 1 - opcao 
     if evento.key == pygame.K_RETURN:
         if opcao == 0:
-            estado = 'jogando'
+            fala = 0
+            estado = 'dialogo'  # antes de jogar, o professor explica a fase (fase 11)
         else:
             rodando = False
 
@@ -261,11 +263,12 @@ def reiniciar_jogo ():
     estado = 'menu'
 
 def teclas_telas (evento):
-    global estado 
+    global estado, fala
     if evento.key == pygame.K_RETURN:
         if estado == 'fase_concluida':
             proxima_fase()
-            estado  = 'jogando'
+            fala = 0
+            estado  = 'dialogo'  # o professor da próxima fase explica antes de começar
         else:
             reiniciar_jogo()
 
@@ -275,6 +278,40 @@ def desenhar_hud(tela, pegou, coloridos, silhuetas, moedas):
     desenhar_itens(tela, pegou, coloridos, silhuetas)
     desenhar_moedas(tela, moedas)
 
+
+#=================== FASE 11: DIALOGOS ==================
+PASTA_DIALOGOS = PASTA_IMAGENS / 'dialogos'
+ARQUIVOS_DIALOGOS = [
+    ['cad_1.png', 'cad_2.png', 'cad_3.png'],                 # CAD - Professor Alex
+    ['sd_1.png', 'sd_2.png', 'sd_3.png'],                    # SD - Professor Stephan
+    ['md_1.png', 'md_2.png', 'md_3.png'],                    # MD - Professor Nivan
+    ['ip_1.png', 'ip_2.png', 'ip_3.png', 'ip_4.png'],        # IP - Professores Ricardo e Márcio
+]
+
+def carregar_dialogos():
+    todas = []
+    for lista in ARQUIVOS_DIALOGOS:
+        falas = []
+        for arquivo in lista:
+            img = pygame.image.load(str(PASTA_DIALOGOS / arquivo))
+            img = pygame.transform.smoothscale(img, (WINDOW_WIDTH, WINDOW_HEIGHT))  # ocupa a tela inteira
+            falas.append(img)
+        todas.append(falas)
+    return todas
+
+dialogos = carregar_dialogos()  # dialogos[fase][fala] é a imagem de uma fala
+fala = 0  # qual fala ta aparecendo agora (0 = primeira)
+
+def desenhar_dialogo(tela, fase, fala):
+    tela.blit(dialogos[fase][fala], (0, 0))
+
+def teclas_dialogo(evento):
+    global fala, estado
+    if evento.key == pygame.K_RETURN:
+        fala = fala + 1
+        if fala == len(dialogos[fase]):  # passou da última fala: começa a fase
+            fala = 0
+            estado = 'jogando'
 
 #==========LOOP===================
 if __name__ == "__main__":  ## vem da fase 10, so roda quando abre o hud.py direto
@@ -287,6 +324,8 @@ if __name__ == "__main__":  ## vem da fase 10, so roda quando abre o hud.py dire
             if evento.type== pygame.KEYDOWN:
                 if estado=="menu":
                     teclas_menu(evento) ## vem da fase 8
+                elif estado=="dialogo":
+                    teclas_dialogo(evento) ## vem da fase 11
                 elif estado=="jogando":
                     teclas_itens(evento) ## vem da fase 4
                     teclas_moedas(evento) ## vem da fase 7
@@ -296,6 +335,8 @@ if __name__ == "__main__":  ## vem da fase 10, so roda quando abre o hud.py dire
         conferir_fim_de_fase() ## vem da fase 9
         if estado=="menu":
             desenhar_menu(tela, opcao) ## vem da fase 8
+        elif estado=="dialogo":
+            desenhar_dialogo(tela, fase, fala) ## vem da fase 11
         else:
             tela.fill(COR_DE_FUNDO)
             desenhar_hud(tela, pegou, coloridos, silhuetas, moedas) ## vem da fase 10
