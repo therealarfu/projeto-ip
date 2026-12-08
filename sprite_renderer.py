@@ -110,6 +110,10 @@ class SpriteRenderer:
             )
         )
 
+        # Acompanha a reducao de luz do cenario sem alterar o sprite original.
+        shade = round(255 * self.raycaster.light_factor)
+        scaled_image.fill((shade, shade, shade), special_flags=pygame.BLEND_RGB_MULT)
+
         # Percorre as colunas visíveis do sprite
         for x in range(visible_left, visible_right):
 

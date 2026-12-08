@@ -37,3 +37,20 @@ WALL_TEXTURES = {
 MOEDAS_POR_FASE = 30
 PONTOS_POR_MOEDA = 10
 
+
+# Audio: volumes de 0 (silencio) a 1 (maximo).
+AUDIO_MUSIC_VOLUME = 0.30
+AUDIO_COIN_VOLUME = 0.70
+AUDIO_ITEM_VOLUME = 0.80
+AUDIO_CLOSE_MAX_VOLUME = 0.65
+# Distancias no mundo: a tensao cresce entre 12 e 2 blocos.
+ENEMY_CLOSE_DISTANCE = 2 * TILESIZE
+ENEMY_FAR_DISTANCE = 12 * TILESIZE
+ENEMY_PROXIMITY_RESPONSE = 4.0
+# Fracao da iluminacao normal quando o inimigo esta muito perto.
+# LIGHT_LEVEL = 60 passa gradualmente a 24 com fator 0.40.
+ENEMY_LIGHT_MIN_FACTOR = 0.40
+
+# Efeitos de navegacao e de conclusao de fase.
+AUDIO_MENU_VOLUME = 0.65
+AUDIO_RESULT_VOLUME = 0.80

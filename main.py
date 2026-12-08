@@ -7,6 +7,7 @@ from sprite_renderer import SpriteRenderer
 from monster import Monster
 from itens.gerador import criar_coletaveis_fase
 import hud
+from audio_manager import AudioManager
 
 # Inicializa o mapa, a janela e o relógio do jogo
 map = Map()
@@ -16,6 +17,8 @@ clock = pygame.time.Clock()
 
 # Define o menu como estado inicial do jogo
 hud.estado = "menu"
+audio = AudioManager()
+audio.atualizar_estado(hud.estado)
 
 # Cria as entidades e os renderizadores de uma nova partida
 def criar_partida():
@@ -45,10 +48,11 @@ def criar_partida():
 # Inicializa as entidades, os renderizadores e os coletáveis
 player, monstro, raycaster, sprite_renderer, coletaveis = criar_partida()
 
-while hud.rodando:
+while hud.rodando or audio.menu_ocupado():
     dt = clock.tick(FPS) / 1000
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
+            audio.fechar()
             pygame.quit()
             exit()
 
@@ -56,9 +60,17 @@ while hud.rodando:
         if event.type == pygame.KEYDOWN:
             # Controla as opções do menu inicial
             if hud.estado == "menu":
-                hud.teclas_menu(event)
+                if hud.rodando:
+                    opcao_anterior = hud.opcao
+                    if event.key == pygame.K_RETURN:
+                        audio.tocar_menu(confirmar=True)
+                    hud.teclas_menu(event)
+                    if hud.opcao != opcao_anterior:
+                        audio.tocar_menu()
             # Passa as falas do diálogo de introdução da fase
             elif hud.estado == "dialogo":
+                if event.key == pygame.K_RETURN:
+                    audio.tocar_menu(confirmar=True)
                 hud.teclas_dialogo(event)
             # Avança para a próxima fase, passando pelo diálogo dela
             elif hud.estado == "fase_concluida":
@@ -85,9 +97,20 @@ while hud.rodando:
             print("Jogador capturado!")
         else:
             # Verifica a proximidade e a coleta dos objetos
-            coletaveis.update(player, hud)
+            coletados = coletaveis.update(player, hud)
+            audio.tocar_coletas(coletados)
             # Verifica se todos os objetos obrigatórios foram coletados
             hud.conferir_fim_de_fase()
+            # Esta transicao ocorre uma unica vez, ao coletar o terceiro item.
+            if hud.estado in ("fase_concluida", "vitoria"):
+                audio.tocar_resultado(
+                    hud.moedas, ultima_fase=(hud.fase == len(hud.FASES) - 1)
+                )
+
+    # Sincroniza tambem transicoes causadas por captura ou ultima coleta.
+    audio.atualizar_estado(hud.estado)
+    audio.atualizar_proximidade(player, monstro, dt)
+    raycaster.atualizar_iluminacao(audio.proximidade)
 
     if hud.estado == "menu":
         hud.desenhar_menu(screen, hud.opcao)
@@ -111,4 +134,5 @@ while hud.rodando:
         hud.desenhar_telas(screen, hud.estado, hud.fase)
     pygame.display.update()
 
+audio.fechar()
 pygame.quit()

@@ -13,6 +13,19 @@ class RayCaster:
         self.rays = []
         self.player = player
         self.map = map
+        self.atualizar_iluminacao(0.0)
+
+    def atualizar_iluminacao(self, proximidade):
+        # Mantem LIGHT_LEVEL como base e varia somente o valor desta partida.
+        proximidade = max(0.0, min(1.0, proximidade))
+        self.light_factor = 1.0 - (1.0 - ENEMY_LIGHT_MIN_FACTOR) * proximidade
+        self.light_level = LIGHT_LEVEL * self.light_factor
+
+    def calcular_brilho(self, distancia):
+        # Reduz tambem o piso e o teto de brilho: o efeito aparece perto e longe.
+        return max(0.15 * self.light_factor,
+                   min(self.light_factor,
+                       self.light_level / max(distancia, 0.0001)))
 
     def castAllRays(self):
         self.rays = []
@@ -75,7 +88,7 @@ class RayCaster:
             column = pygame.transform.scale(column, (RES, visible_height))
 
             # A luz diminui com a distancia; mantem um pouco de luz ambiente.
-            brightness = max(0.15, min(1.0, LIGHT_LEVEL / distance))
+            brightness = self.calcular_brilho(distance)
             if not ray.hit_vertical:
                 brightness *= 0.75
             shade = round(255 * brightness)
@@ -145,7 +158,7 @@ class RayCaster:
 
             # redimensiona e aplica a mesma atenuação de luz das paredes
             scaled = pygame.transform.scale(item.sprite, (sprite_w, sprite_h))
-            brightness = max(0.15, min(1.0, LIGHT_LEVEL / perp_dist))
+            brightness = self.calcular_brilho(perp_dist)
             shade = round(255* brightness)
             scaled.fill((shade, shade, shade), special_flags=pygame.BLEND_RGB_MULT) 
 

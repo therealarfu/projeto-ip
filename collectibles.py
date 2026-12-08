@@ -24,6 +24,7 @@ class CollectibleManager:
         self.raio_coleta = TILESIZE * 0.6
 
     def update(self, player, hud_module):
+        coletados = []
 
         # Percorre todos os coletáveis da fase
         for item in self.itens:
@@ -43,6 +44,7 @@ class CollectibleManager:
 
                 # Marca o objeto como coletado
                 item.collected = True
+                coletados.append(item)
 
                 # Registra o objeto no inventário do HUD
                 if item.hud_index is not None:
@@ -55,6 +57,9 @@ class CollectibleManager:
                 # Sistema de stamina ainda não implementado
                 elif item.tipo == "stamina":
                     pass
+
+        # Eventos consumidos uma unica vez pelo sistema de audio.
+        return coletados
 
     def ativos(self):
         return [item for item in self.itens if not item.collected]
