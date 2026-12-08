@@ -1,5 +1,6 @@
 import math
 from settings import TILESIZE
+import random
 
 class Collectible:
     def __init__(self, col, row, tipo, sprite, hud_index=None, valor=1, altura_escala = 0.6):
@@ -26,13 +27,12 @@ class CollectibleManager:
         for item in self.itens:
             if item.collected:
                 continue
-            
-            dist = math.hypot(player.x - item.x, player.y - item.y) 
-            INDICES_SD = {"AND": 0, "OR": 1, "NOT": 2}
+
+            dist = math.hypot(player.x - item.x, player.y - item.y)
             if dist < self.raio_coleta:
                 item.collected = True
-                if item.tipo in INDICES_SD:
-                    hud_module.pegou[INDICES_SD[item.tipo]] = True
+                if item.hud_index is not None:
+                    hud_module.pegou[item.hud_index] = True
                 elif item.tipo == "moeda":
                     hud_module.moedas += item.valor
                 elif item.tipo == "stamina":
@@ -41,7 +41,16 @@ class CollectibleManager:
     def ativos(self):
         return [item for item in self.itens if not item.collected]
 
-        
+def sortear_posicoes_livres(game_map, quantidade, player_col, player_row, dist_min_palyer = 4):
+    livres = []   
+    for row, linha in enumerate(game_map.grid):
+        for col, celula in enumerate(linha):
+            if celula == 0:
+                # evita spawnar encima do jogador, ou muito perto
+                if abs(col - player_col) + abs (row - player_row) >= dist_min_palyer:
+                    livres.append((col, row)) 
+
+    return random.sample(livres, quantidade)                    
 
 
 
