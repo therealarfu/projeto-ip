@@ -1,6 +1,8 @@
 import pygame
 from settings import COLS, ROWS         
 from collectibles import Collectible, CollectibleManager, sortear_posicoes_livres
+from pathlib import Path
+
 
 def carregar_sprite(caminho):
     return pygame.image.load(caminho).convert_alpha()
@@ -11,12 +13,21 @@ def criar_sprite_moeda(cor, tamanho=32):
     return surf
 
 def criar_coletaveis_fase(game_map, hud_module, qtd_moedas=30):
-    # Defina aqui os coletaveis unicos da fase
-    itens_unicos = [
-        {"tipo": "celular", "sprite": carregar_sprite("assets/celular.png"), "hud_index": 0},
-        {"tipo": "computador", "sprite": carregar_sprite("assets/computador.png"), "hud_index": 1},
-        {"tipo": "livro", "sprite": carregar_sprite("assets/livro.png"), "hud_index": 2},
-    ]
+    # Localiza a pasta de imagens na raiz do projeto
+    pasta_imagens = Path(__file__).resolve().parent.parent / "imagens"
+
+    # Obtém os nomes dos arquivos da fase atual
+    arquivos = hud_module.ARQUIVOS_POR_FASE[hud_module.fase]
+
+    # Cria os coletáveis específicos da fase
+    itens_unicos = []
+
+    for i, arquivo in enumerate(arquivos):
+        itens_unicos.append({
+            "tipo": arquivo[:-4],
+            "sprite": carregar_sprite(pasta_imagens / arquivo),
+            "hud_index": i,
+        })
 
     # sprite de uma moeda dourada
     sprite_moeda = criar_sprite_moeda(hud_module.DOURADO)
