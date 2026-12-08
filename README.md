@@ -1,33 +1,72 @@
-# projeto-ip
+# PROJETO IP
 
-Projeto desenvolvido para a cadeira de Introdução à Programação do CIn-UFPE.
+## 12/11/2026 — Primeira reunião
 
-```
-12/11/2026 - Primeira reunião
-Definição de tema: Desafios do Primeiro Período
-Algoritmo a ser implementado: Ray Casting
-Ideias:
-Cada fase enfrenta um professor (nome alterado), na fase de stefan após ganhar vc veria a ponte
+- Definição do tema: Desafios do Primeiro Período.
+- Algoritmo a ser implementado: Raycasting.
+- Definição das disciplinas como fases do jogo.
+- Ideia de enfrentar um desafio proposto pelo professor em cada fase.
+- Na fase de Stefan, após vencer, o jogador visualizaria a ponte.
 
-16/11/2026
-Primeira versão do raycasting implementado
-Vídeo utilizado para implementar o raycasting: https://www.youtube.com/watch?v=E18bSJezaUE
+## 16/11/2026
 
-25/11/2026
-Adicionado colisão entre o player e as paredes
+- Implementação da primeira versão do raycasting.
+- Vídeo utilizado: https://www.youtube.com/watch?v=E18bSJezaUE
 
-29/11/2026
-Adicionado o algoritmo A* do monstro
-Vídeo utilizado para implementar o A*: https://www.youtube.com/watch?v=fTtYzHfGlyk&t=4198s
+## 25/11/2026
 
-30/11/2026
-Adicionado a movimentação do monstro atrás do player
-Adicionado teste 2d para visualização.
+- Adição da colisão entre o jogador e as paredes.
 
-03/12/2026
-Adicionado Texturas, Iluminação, novo mapa de fase 1, resolução aumentada
+## 29/11/2026
 
-04/12
-Adicionado a identificação de colisão entre monstro/player
-teste 2d atualizado para visualização.
+- Implementação do algoritmo A\* do monstro.
+- Vídeo utilizado: https://www.youtube.com/watch?v=fTtYzHfGlyk&t=4198s
 
+## 30/11/2026
+
+- Implementação da movimentação do monstro em perseguição ao jogador.
+- Adição do ambiente de testes 2D para visualização.
+
+## 03/12/2026
+
+- Adição das texturas das paredes.
+- Implementação da iluminação.
+- Desenvolvimento do novo mapa da fase 1.
+- Aumento da resolução do jogo.
+
+## 04/12/2026
+
+- Implementação da detecção de colisão entre o monstro e o jogador.
+- Atualização do ambiente de testes 2D.
+
+## 05/12/2026 a 07/12/2026
+
+- Implementação do HUD.
+- Implementação do menu inicial.
+- Definição do nome do jogo: Colete e corra: Não é trivial.
+- Implementação da renderização do sprite do monstro.
+- Implementação da perspectiva e da oclusão dos sprites pelas paredes.
+- Otimização da renderização de sprites próximos ao jogador.
+- Implementação da tela de derrota.
+- Implementação da reinicialização da partida.
+- Adição das imagens dos coletáveis das quatro fases.
+- Implementação do sistema de coleta por proximidade.
+- Integração das funcionalidades desenvolvidas nas diferentes branches.
+
+## 08/12/2026
+
+- Implementação e integração da distribuição aleatória dos coletáveis pelo labirinto.
+- Adição de 30 moedas distribuídas aleatoriamente.
+- Utilização da distância de Manhattan para estabelecer uma distância mínima entre os coletáveis e a posição inicial do jogador.
+- Implementação do sorteio de posições sem repetição.
+- Modularização do sistema de geração dos coletáveis.
+- Adaptação do gerador para os objetos específicos das quatro fases.
+- Implementação da conclusão da fase CAD após a coleta dos três objetos obrigatórios.
+- Implementação da tela de vitória da fase.
+- Implementação do sistema de pontuação, atribuindo 10 pontos por moeda coletada.
+- Implementação do retorno ao menu após a vitória.
+- Criação e implementação de uma moeda personalizada com o símbolo do CIn.
+- Atualização do ícone de moedas no HUD.
+- Implementação da animação de rotação das moedas utilizando funções trigonométricas.
+- Correção da renderização das fatias dos sprites.
+- Testes de funcionamento da fase CAD.

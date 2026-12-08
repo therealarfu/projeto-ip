@@ -87,13 +87,24 @@ class RayCaster:
         
         projection_distance = 0.5 * WINDOW_WIDTH / math.tan(0.5 * FOV)
 
-        # 1. Ordena do mais longe para o mais perto (Painter's Algorithm)
+        # Obtém o tempo transcorrido em segundos
+        tempo = pygame.time.get_ticks() / 1000
+
+        # Calcula o ângulo da rotação da moeda
+        angulo_moeda = tempo * math.pi
+
+        # Calcula a largura aparente durante a rotação
+        fator_rotacao = max(0.12, abs(math.cos(angulo_moeda)))
+
+        # Ordena do mais longe para o mais perto
         itens_ordenados = sorted(
             itens,
-            key = lambda item: math.hypot(item.x - self.player.x, item.y - self.player.y),
-            reverse = True
-            )
-
+            key=lambda item: math.hypot(
+                item.x - self.player.x,
+                item.y - self.player.y
+            ),
+            reverse=True
+        )
         for item in itens_ordenados:
             dx = item.x - self.player.x
             dy = item.y - self.player.y
@@ -126,9 +137,11 @@ class RayCaster:
 
             orig_w, orig_h = item.sprite.get_size()
             sprite_w = max(1, int(sprite_h * (orig_w / orig_h)))
-
+            # Simula a rotação apenas dos sprites das moedas
+            if item.tipo == "moeda":
+                sprite_w = max(1, int(sprite_w * fator_rotacao))
             left_x = int(screen_x - sprite_w / 2)
-            top_y = int((WINDOW_HEIGHT - sprite_h) / 2) # para centralizar verticalmente
+            top_y = int((WINDOW_HEIGHT - sprite_h) / 2)
 
             # redimensiona e aplica a mesma atenuação de luz das paredes
             scaled = pygame.transform.scale(item.sprite, (sprite_w, sprite_h))
@@ -136,14 +149,27 @@ class RayCaster:
             shade = round(255* brightness)
             scaled.fill((shade, shade, shade), special_flags=pygame.BLEND_RGB_MULT) 
 
-            # desenha em fatias comparando com o Z-bufer (self.rays)
+            # Desenha em fatias, respeitando a oclusão pelas paredes
             start_ray = max(0, left_x // RES)
-            end_ray = min(NUM_RAYS - 1, (left_x + sprite_w) // RES)
+            end_ray = min(NUM_RAYS - 1, (left_x + sprite_w - 1) // RES)
 
             for ray_idx in range(start_ray, end_ray + 1):
+
+                # Verifica se o objeto está à frente da parede
                 if perp_dist < self.rays[ray_idx].distance:
-                    slice_x = ray_idx * RES - left_x
-                    if  0 <= slice_x < sprite_w:
-                         slice_w = min(RES , sprite_w - slice_x)
-                         fatia = scaled.subsurface((slice_x, 0, slice_w, sprite_h))
-                         screen.blit(fatia, (ray_idx * RES, top_y))
+
+                    # Calcula a região de interseção entre o raio e o sprite
+                    inicio = max(ray_idx * RES, left_x)
+                    fim = min((ray_idx + 1) * RES, left_x + sprite_w)
+
+                    # Calcula a largura da fatia visível
+                    slice_w = fim - inicio
+
+                    if slice_w > 0:
+                        slice_x = inicio - left_x
+
+                        fatia = scaled.subsurface(
+                            (slice_x, 0, slice_w, sprite_h)
+                        )
+
+                        screen.blit(fatia, (inicio, top_y))

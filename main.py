@@ -57,10 +57,10 @@ while hud.rodando:
             # Controla as opções do menu inicial
             if hud.estado == "menu":
                 hud.teclas_menu(event)
-            # Permite retornar ao menu após a derrota
-            elif hud.estado == "derrota":
+            # Controla o retorno ao menu após derrota ou conclusão da fase
+            elif hud.estado in ("derrota", "fase_concluida", "vitoria"):
                 if event.key == pygame.K_RETURN:
-                    # Reinicia os dados do HUD e o estado do jogo
+                    # Reinicia os indicadores e retorna ao menu
                     hud.reiniciar_jogo()
                     # Recria as entidades, os renderizadores e os coletáveis
                     player, monstro, raycaster, sprite_renderer, coletaveis = criar_partida()
@@ -77,6 +77,8 @@ while hud.rodando:
         else:
             # Verifica a proximidade e a coleta dos objetos
             coletaveis.update(player, hud)
+            # Verifica se todos os objetos obrigatórios foram coletados
+            hud.conferir_fim_de_fase()
 
     if hud.estado == "menu":
         hud.desenhar_menu(screen, hud.opcao)

@@ -1,6 +1,7 @@
 #================== FASE 0: comeco do hud ====================
 import pygame
-from settings import WINDOW_WIDTH,  WINDOW_HEIGHT
+from settings import WINDOW_WIDTH, WINDOW_HEIGHT, MOEDAS_POR_FASE, PONTOS_POR_MOEDA
+from pathlib import Path
 pygame.init()
 COR_DE_FUNDO = (30,30,40)  # cor de fundo, a gente pode trocar dps
 rodando=True
@@ -73,7 +74,6 @@ ARQUIVOS_POR_FASE = [
     ['teclado.png', 'github.png', 'vscode.png'],        # IP
     ]
 
-
 def carregar_fase(numero):
     imagens = []
     sombras = []
@@ -94,17 +94,45 @@ def proxima_fase():
 
 #================= FASE 7: MOEDAS=================
 DOURADO = (255, 200, 60)
-moedas = 0 
+moedas = 0
+# Carrega a imagem da moeda personalizada
+caminho_moeda = Path(__file__).parent / "imagens" / "moeda_cin.png"
+sprite_moeda_hud = pygame.image.load(caminho_moeda)
+
+# Redimensiona a moeda para o tamanho adequado ao HUD
+sprite_moeda_hud = pygame.transform.smoothscale(
+    sprite_moeda_hud,
+    (20 * ESCALA, 20 * ESCALA)
+)
 
 def teclas_moedas(evento):
     global moedas
     if evento.key == pygame.K_m:
         moedas += 1 
+
 def desenhar_moedas(tela, moedas):
+    # Define a posição da moeda no HUD
     moeda_x = WINDOW_WIDTH - 60 * ESCALA
-    pygame.draw.circle (tela, DOURADO, (moeda_x, 20 * ESCALA), 8 * ESCALA)
-    imagem_moedas = fonte.render('x ' + str(moedas), True, BRANCO)
-    tela.blit(imagem_moedas , (moeda_x + 14 * ESCALA, 10 * ESCALA))
+    moeda_y = 20 * ESCALA
+
+    # Centraliza o sprite na posição definida
+    retangulo_moeda = sprite_moeda_hud.get_rect(
+        center=(moeda_x, moeda_y)
+    )
+
+    # Desenha a moeda personalizada
+    tela.blit(sprite_moeda_hud, retangulo_moeda)
+
+    # Renderiza a quantidade de moedas coletadas
+    imagem_moedas = fonte.render(
+        'x ' + str(moedas), True, BRANCO
+    )
+
+    # Exibe o contador ao lado da moeda
+    tela.blit(
+        imagem_moedas,
+        (moeda_x + 14 * ESCALA, 10 * ESCALA)
+    )
 
 #================== FASE 8 : MENU=================
 VERDE_FANTASMA = (140, 255, 170)
@@ -140,10 +168,49 @@ def escurecer (tela):
     camada.fill((0,0,0,180))
     tela.blit(camada , (0,0))
 
-def desenhar_fase_concluida( tela, fase ):
-     escurecer (tela)
-     texto (tela , 'FASE ' + FASES[fase] + ' CONCLUÍDA!', fonte_grande , VERDE_FANTASMA, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 15 * ESCALA))
-     texto (tela , 'ENTER para continuar' , fonte, BRANCO, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 + 30 * ESCALA))
+def desenhar_fase_concluida(tela, fase):
+    # Escurece o cenário do jogo
+    escurecer(tela)
+
+    # Define o centro da janela
+    centro_x = WINDOW_WIDTH // 2
+    centro_y = WINDOW_HEIGHT // 2
+
+    # Calcula a pontuação obtida
+    pontuacao = moedas * PONTOS_POR_MOEDA
+    pontuacao_maxima = MOEDAS_POR_FASE * PONTOS_POR_MOEDA
+
+    # Exibe o título da tela
+    texto(
+        tela, 'FASE ' + FASES[fase] + ' CONCLUÍDA!',
+        fonte_grande, VERDE_FANTASMA,
+        (centro_x, centro_y - 100 * ESCALA)
+    )
+    # Exibe a quantidade de coletáveis obrigatórios
+    texto(
+        tela, 'Coletáveis encontrados: 3/3',
+        fonte, BRANCO,
+        (centro_x, centro_y - 45 * ESCALA)
+    )
+    # Exibe a quantidade de moedas recolhidas
+    texto(
+        tela, f'Moedas coletadas: {moedas}/{MOEDAS_POR_FASE}',
+        fonte, DOURADO,
+        (centro_x, centro_y - 15 * ESCALA)
+    )
+    # Exibe a pontuação obtida na fase
+    texto(
+        tela, f'Pontuação: {pontuacao}/{pontuacao_maxima}',
+        fonte_grande, DOURADO,
+        (centro_x, centro_y + 30 * ESCALA)
+    )
+    # Informa como continuar o jogo
+    texto(
+        tela, 'ENTER para continuar',
+        fonte, BRANCO,
+        (centro_x, centro_y + 100 * ESCALA)
+    )
+
 def desenhar_vitoria(tela):
     escurecer(tela)
     texto(tela, 'VOCÊ ESCAPOU!' ,fonte_grande, DOURADO, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 30 * ESCALA))
