@@ -453,16 +453,26 @@ def teclas_monstro(evento):
     if evento.key == pygame.K_p:
         estado = 'derrota'
 
-def reiniciar_jogo ():
-    global fase, coloridos, silhuetas , moedas , estado 
-    fase = 0 
+def reiniciar_jogo():
+    global fase, coloridos, silhuetas
+    global moedas, moedas_total, estado
+    global opcao, fala, opcao_pausa, opcao_derrota
+    # Retorna à primeira fase
+    fase = 0
     coloridos, silhuetas = carregar_fase(fase)
-    for i in range(3):
+    # Reinicia os coletáveis obrigatórios
+    for i in range(len(pegou)):
         pegou[i] = False
-    # Zera as moedas da fase e o saldo acumulado
+    # Zera todas as moedas
     moedas = 0
     moedas_total = 0
-    estado = 'menu'
+    # Reinicia as opções dos menus e diálogos
+    opcao = 0
+    fala = 0
+    opcao_pausa = 0
+    opcao_derrota = 0
+    # Retorna ao menu principal
+    estado = "menu"
 
 def teclas_telas (evento):
     global estado, fala
