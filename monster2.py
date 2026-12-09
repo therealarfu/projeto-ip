@@ -24,7 +24,7 @@ class Monster2(Monster):
 
         distancia = math.sqrt(dx**2 + dy**2)
 
-        # NOVO: identifica as casas do jogador e do monstro
+        #identifica as casas do jogador e do monstro
         casa_player = (int(player.y // tilesize),
                        int(player.x // tilesize))
 
@@ -35,13 +35,13 @@ class Monster2(Monster):
         if distancia > 0:
             self.ultimo_vetor = (dx/distancia, dy/distancia)
 
-        # NOVO: calcula a distancia entre o monstro e o jogador
+        # calcula a distancia entre o monstro e o jogador
         distancia_player = math.sqrt(
             (player.x - self.x)**2 +
             (player.y - self.y)**2
         )
 
-        # NOVO: se estiver perto, persegue diretamente o jogador
+        # se estiver perto, persegue diretamente o jogador
         if distancia_player <= 2 * tilesize:
             return casa_player
 
@@ -83,7 +83,7 @@ class Monster2(Monster):
             if map.has_wall_at(x_teste, y_teste):
                 break
 
-            # NOVO: evita antecipacao atraves de cantos de paredes
+            # evita antecipacao atraves de cantos de paredes
             if map.has_wall_at(x_teste, y_alvo):
                 break
 
@@ -97,7 +97,7 @@ class Monster2(Monster):
 
         goal = (int(y_alvo // tilesize), int(x_alvo // tilesize))
 
-        # NOVO: se chegou ao alvo previsto, persegue o jogador
+        # se chegou ao alvo previsto, persegue o jogador
         if goal == casa_monstro:
             return casa_player
 
