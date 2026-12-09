@@ -64,16 +64,52 @@ class CollectibleManager:
     def ativos(self):
         return [item for item in self.itens if not item.collected]
 
-def sortear_posicoes_livres(game_map, quantidade, player_col, player_row, dist_min_palyer = 4):
-    livres = []   
+def sortear_posicoes_livres(game_map, quantidade, player_col, player_row, dist_min_palyer=4, dist_min_itens=8, ocupadas=None):
+    livres = []
     for row, linha in enumerate(game_map.grid):
         for col, celula in enumerate(linha):
             if celula == 0:
-                # evita spawnar encima do jogador, ou muito perto
-                if abs(col - player_col) + abs (row - player_row) >= dist_min_palyer:
-                    livres.append((col, row)) 
+                # Evita spawnar em cima do jogador ou muito perto
+                if abs(col - player_col) + abs(row - player_row) >= dist_min_palyer:
+                    livres.append((col, row))
 
-    return random.sample(livres, quantidade)                    
+    bloqueadas = list(ocupadas) if ocupadas else []
+    escolhidas = []
+    usadas_set = set(bloqueadas)
+
+    dist_atual = dist_min_itens
+    while len(escolhidas) < quantidade and dist_atual >= 0:
+        candidatos = livres[:]
+        random.shuffle(candidatos)
+        dist_sq = dist_atual * dist_atual
+
+        for col, row in candidatos:
+            if len(escolhidas) == quantidade:
+                break
+            if (col, row) in usadas_set:
+                continue
+
+            # Checa distancia para todos os itens ja sorteados e bloqueados
+            longe_de_todos = True
+            for c2, r2 in escolhidas:
+                if (col - c2) ** 2 + (row - r2) ** 2 < dist_sq:
+                    longe_de_todos = False
+                    break
+
+            if longe_de_todos:
+                for c2, r2 in bloqueadas:
+                    if (col - c2) ** 2 + (row - r2) ** 2 < dist_sq:
+                        longe_de_todos = False
+                        break
+
+            if longe_de_todos:
+                escolhidas.append((col, row))
+                usadas_set.add((col, row))
+
+        # Se nao couberam todos nessa distancia, diminui 1 tile e tenta completar
+        dist_atual -= 1
+
+    return escolhidas                  
 
 
 
