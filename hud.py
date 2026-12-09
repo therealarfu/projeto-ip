@@ -1,6 +1,6 @@
 #================== FASE 0: comeco do hud ====================
 import pygame
-from settings import WINDOW_WIDTH, WINDOW_HEIGHT, MOEDAS_POR_FASE, PONTOS_POR_MOEDA
+from settings import WINDOW_WIDTH, WINDOW_HEIGHT, MOEDAS_POR_FASE, PONTOS_POR_MOEDA, STAMINA_MAX
 from pathlib import Path
 pygame.init()
 COR_DE_FUNDO = (30,30,40)  # cor de fundo, a gente pode trocar dps
@@ -273,6 +273,18 @@ def teclas_telas (evento):
             reiniciar_jogo()
 
 #============= FASE 10 : pra gnt =============
+def desenhar_stamina(tela, stamina):
+    # Acima do inventario para nao cobrir moedas ou os tres itens-chave.
+    x, y = BARRA_X, BARRA_Y - 40 * ESCALA
+    largura, altura = BARRA_LARGURA, 12 * ESCALA
+    proporcao = max(0.0, min(1.0, stamina / STAMINA_MAX))
+    cor = (80, 210, 150) if proporcao > 0.25 else (230, 95, 75)
+    pygame.draw.rect(tela, ROXO_ESCURO, (x, y, largura, altura), border_radius=4 * ESCALA)
+    if proporcao > 0:
+        pygame.draw.rect(tela, cor, (x, y, round(largura * proporcao), altura), border_radius=4 * ESCALA)
+    pygame.draw.rect(tela, ROXO, (x, y, largura, altura), 2, border_radius=4 * ESCALA)
+
+
 def desenhar_hud(tela, pegou, coloridos, silhuetas, moedas):
     desenhar_barra(tela)
     desenhar_itens(tela, pegou, coloridos, silhuetas)

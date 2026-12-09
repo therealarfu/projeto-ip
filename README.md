@@ -70,3 +70,12 @@
 - Implementação da animação de rotação das moedas utilizando funções trigonométricas.
 - Correção da renderização das fatias dos sprites.
 - Testes de funcionamento da fase CAD.
+- Adicionado música para o MENU e para o jogo
+- Adicionado efeitos sonoros para moedas, coletáveis, nivan e ao menu
+- Adicionado efeito de nervosismo ao ficar perto do monstro
+- Adicionado sistema de STAMINA
+- Reformulação da movimentação do jogo (WASD + MOUSE)
+- Adicionado suporte para controle
+- Adicionado Tela Cheia
+- Mudança na posição inicial do monstro
+- Monstro fica mais rápido ao jogador pegar itens

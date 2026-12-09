@@ -1,14 +1,51 @@
 import pygame
 import math
 from queue import PriorityQueue
+from collections import deque
+import random
 from settings import *
+
+def sortear_spawn_monstro(game_map, player):
+    """Escolhe uma celula livre distante e conectada ao jogador."""
+    start = (int(player.y // TILESIZE), int(player.x // TILESIZE))
+    distances = {start: 0}
+    queue = deque([start])
+    while queue:
+        row, col = queue.popleft()
+        for y, x in ((row-1, col), (row+1, col), (row, col-1), (row, col+1)):
+            if (0 <= y < len(game_map.grid) and 0 <= x < len(game_map.grid[y])
+                    and game_map.grid[y][x] == 0 and (y, x) not in distances):
+                distances[y, x] = distances[row, col] + 1
+                queue.append((y, x))
+    candidates = []
+    reachable = []
+    for (row, col), steps in distances.items():
+        if steps == 0:
+            continue
+        x, y = (col + 0.5) * TILESIZE, (row + 0.5) * TILESIZE
+        distance = math.hypot(x - player.x, y - player.y)
+        reachable.append((distance, x, y))
+        if distance >= MONSTER_SPAWN_MIN_DISTANCE:
+            candidates.append((x, y))
+    if candidates:
+        return random.choice(candidates)
+    # Mapas pequenos futuros: usa o ponto acessivel mais distante.
+    if reachable:
+        _, x, y = max(reachable)
+        return x, y
+    raise ValueError("O mapa nao possui outra celula livre para o monstro.")
+
 
 class Monster:
     def __init__(self, x,y):
         self.x = x
         self.y = y
         self.radius = 3
-        self.velocidade = 80
+        self.velocidade = PLAYER_MOVE_SPEED * MONSTER_SPEED_FACTORS[0]
+    def atualizar_velocidade(self, velocidade_base_player, itens_coletados):
+        indice = min(max(0, itens_coletados), len(MONSTER_SPEED_FACTORS) - 1)
+        self.velocidade = velocidade_base_player * MONSTER_SPEED_FACTORS[indice]
+
     def encontrar_player(self, player, map, tilesize):
         start = (int(self.y//tilesize), int(self.x//tilesize))
         goal = (int(player.y//tilesize), int(player.x//tilesize))

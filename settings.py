@@ -54,3 +54,17 @@ ENEMY_LIGHT_MIN_FACTOR = 0.40
 # Efeitos de navegacao e de conclusao de fase.
 AUDIO_MENU_VOLUME = 0.65
 AUDIO_RESULT_VOLUME = 0.80
+
+# Movimento, camera e stamina (valores por segundo, exceto a sensibilidade).
+PLAYER_MOVE_SPEED = 200
+PLAYER_SPRINT_MULTIPLIER = 1.20
+MOUSE_SENSITIVITY = 0.003  # Radianos por pixel horizontal do mouse.
+STAMINA_MAX = 100.0
+STAMINA_DRAIN_RATE = 20.0
+STAMINA_REGEN_RATE = 15.0
+MONSTER_SPEED_FACTORS = (0.60, 0.70, 0.80)
+
+# Controle: zona morta e velocidade horizontal da camera.
+GAMEPAD_DEADZONE = 0.20
+GAMEPAD_LOOK_SPEED = radians(180)
+MONSTER_SPAWN_MIN_DISTANCE = 18 * TILESIZE
