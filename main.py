@@ -1,3 +1,9 @@
+import ctypes
+try:
+    ctypes.windll.user32.SetProcessDPIAware()
+except Exception:
+    pass
+
 import pygame
 from settings import *
 from map import Map
@@ -12,8 +18,11 @@ from gamepad import Gamepad
 
 # Inicializa o mapa, a janela e o relógio do jogo
 map = Map()
-screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-tela_cheia = False
+screen = pygame.display.set_mode(
+    (WINDOW_WIDTH, WINDOW_HEIGHT),
+    pygame.SCALED | pygame.FULLSCREEN
+)
+tela_cheia = True
 pygame.display.set_caption("Colete e corra: Não é trivial")
 clock = pygame.time.Clock()
 
@@ -25,6 +34,8 @@ controle = Gamepad()
 
 # Cria as entidades e os renderizadores de uma nova partida
 def criar_partida():
+    # Carrega o mapa correspondente à fase atual
+    map.carregar_fase(hud.fase)
     # Posiciona o jogador no centro do mapa
     player = Player(
         (COLS // 2 + 0.5) * TILESIZE,
@@ -82,7 +93,10 @@ while hud.rodando or audio.menu_ocupado():
                 tela_cheia = not tela_cheia
                 # SCALED amplia a imagem preservando a resolucao logica do jogo.
                 flags = pygame.FULLSCREEN | pygame.SCALED if tela_cheia else 0
-                screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT), flags)
+                screen = pygame.display.set_mode(
+                    (WINDOW_WIDTH, WINDOW_HEIGHT),
+                    flags
+                )
                 pygame.event.set_grab(mouse_capturado)
                 pygame.mouse.set_visible(not mouse_capturado)
                 pygame.mouse.get_rel()

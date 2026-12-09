@@ -141,7 +141,7 @@ estado = 'menu'
 opcao = 0 
 def desenhar_menu(tela , opcao):
     tela.fill(ROXO_ESCURO)
-    texto(tela, 'COLETE E CORRA', fonte_grande, VERDE_FANTASMA,
+    texto(tela, 'ESCAPE-CIn PUDER', fonte_grande, VERDE_FANTASMA,
       (WINDOW_WIDTH//2, WINDOW_HEIGHT//3))
     texto(tela, 'Não é trivial', fonte, BRANCO,
       (WINDOW_WIDTH//2, WINDOW_HEIGHT//3 + 60))
