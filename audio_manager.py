@@ -43,7 +43,25 @@ class AudioManager:
     def atualizar_estado(self, estado):
         if estado == self.estado:
             return
+        # Guarda o estado anterior
+        estado_anterior = self.estado
         self.estado = estado
+        # Pausa a trilha sonora e os efeitos da partida
+        if estado == "pausa":
+            if self.disponivel:
+                pygame.mixer.music.pause()
+                self.canal_close.pause()
+                for canal in self.canais_coin + self.canais_item:
+                    canal.pause()
+            return
+        # Retoma os sons do ponto em que foram pausados
+        if estado_anterior == "pausa" and estado == "jogando":
+            if self.disponivel:
+                pygame.mixer.music.unpause()
+                self.canal_close.unpause()
+                for canal in self.canais_coin + self.canais_item:
+                    canal.unpause()
+            return
         if estado != "jogando":
             self.proximidade = 0.0
             if self.disponivel:

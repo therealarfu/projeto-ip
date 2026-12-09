@@ -1,6 +1,13 @@
 #================== FASE 0: comeco do hud ====================
 import pygame
-from settings import WINDOW_WIDTH, WINDOW_HEIGHT, MOEDAS_POR_FASE, PONTOS_POR_MOEDA, STAMINA_MAX
+from settings import (
+    WINDOW_WIDTH,
+    WINDOW_HEIGHT,
+    MOEDAS_POR_FASE,
+    PONTOS_POR_MOEDA,
+    STAMINA_MAX,
+    CUSTO_REINICIO_FASE
+)
 from pathlib import Path
 pygame.init()
 COR_DE_FUNDO = (30,30,40)  # cor de fundo, a gente pode trocar dps
@@ -95,7 +102,10 @@ def proxima_fase():
 
 #================= FASE 7: MOEDAS=================
 DOURADO = (255, 200, 60)
+# Moedas recolhidas na fase atual
 moedas = 0
+# Saldo acumulado durante todo o jogo
+moedas_total = 0
 # Carrega a imagem da moeda personalizada
 caminho_moeda = Path(__file__).parent / "imagens" / "moeda_cin.png"
 sprite_moeda_hud = pygame.image.load(caminho_moeda)
@@ -112,29 +122,28 @@ def teclas_moedas(evento):
         moedas += 1 
 
 def desenhar_moedas(tela, moedas):
-    # Define a posição da moeda no HUD
-    moeda_x = WINDOW_WIDTH - 60 * ESCALA
-    moeda_y = 20 * ESCALA
-
-    # Centraliza o sprite na posição definida
-    retangulo_moeda = sprite_moeda_hud.get_rect(
-        center=(moeda_x, moeda_y)
-    )
-
-    # Desenha a moeda personalizada
-    tela.blit(sprite_moeda_hud, retangulo_moeda)
-
-    # Renderiza a quantidade de moedas coletadas
+    # Renderiza o saldo atual de moedas
     imagem_moedas = fonte.render(
-        'x ' + str(moedas), True, BRANCO
+        "x " + str(moedas), True, BRANCO
     )
-
-    # Exibe o contador ao lado da moeda
-    tela.blit(
-        imagem_moedas,
-        (moeda_x + 14 * ESCALA, 10 * ESCALA)
+    # Alinha o contador à direita da tela
+    retangulo_texto = imagem_moedas.get_rect(
+        topright=(
+            WINDOW_WIDTH - 10 * ESCALA,
+            10 * ESCALA
+        )
     )
-
+    # Posiciona a moeda à esquerda do contador
+    retangulo_moeda = sprite_moeda_hud.get_rect(
+        midright=(
+            retangulo_texto.left - 5 * ESCALA,
+            retangulo_texto.centery
+        )
+    )
+    # Desenha a imagem da moeda
+    tela.blit(sprite_moeda_hud, retangulo_moeda)
+    # Desenha a quantidade de moedas
+    tela.blit(imagem_moedas, retangulo_texto)
 #================== FASE 8 : MENU=================
 VERDE_FANTASMA = (140, 255, 170)
 estado = 'menu'
@@ -169,6 +178,60 @@ def escurecer (tela):
     camada = pygame.Surface ((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
     camada.fill((0,0,0,180))
     tela.blit(camada , (0,0))
+
+# ================= MENU DE PAUSA =================
+# Indica a opção selecionada no menu de pausa
+opcao_pausa = 0
+
+OPCOES_PAUSA = ["CONTINUAR","VOLTAR AO MENU","SAIR DO JOGO"]
+
+def desenhar_pausa(tela):
+    # Escurece o cenário sem esconder completamente a partida
+    escurecer(tela)
+    centro_x = WINDOW_WIDTH // 2
+    centro_y = WINDOW_HEIGHT // 2
+    # Título do menu de pausa
+    texto(tela, "JOGO PAUSADO",fonte_grande, VERDE_FANTASMA,(centro_x, centro_y - 85 * ESCALA))
+    # Desenha as opções disponíveis
+    for i in range(len(OPCOES_PAUSA)):
+        y = centro_y + (-25 + i * 35) * ESCALA
+        if i == opcao_pausa:
+            mensagem = "> " + OPCOES_PAUSA[i] + " <"
+            cor = DOURADO
+        else:
+            mensagem = OPCOES_PAUSA[i]
+            cor = BRANCO
+        texto(
+            tela, mensagem, fonte,
+            cor, (centro_x, y)
+        )
+
+    # Exibe as instruções de navegação
+    fonte_instrucoes = pygame.font.SysFont("consolas", 12 * ESCALA)
+
+    texto(
+        tela,
+        "SETAS: navegar | ENTER: selecionar | ESC: continuar",
+        fonte_instrucoes, BRANCO,
+        (centro_x, WINDOW_HEIGHT - 20 * ESCALA)
+    )
+
+def teclas_pausa(evento):
+    global opcao_pausa
+    # Navega para a opção anterior
+    if evento.key == pygame.K_UP:
+        opcao_pausa = (
+            opcao_pausa - 1
+        ) % len(OPCOES_PAUSA)
+    # Navega para a próxima opção
+    elif evento.key == pygame.K_DOWN:
+        opcao_pausa = (
+            opcao_pausa + 1
+        ) % len(OPCOES_PAUSA)
+    # Retorna a opção selecionada
+    elif evento.key == pygame.K_RETURN:
+        return opcao_pausa
+    return None
 
 def desenhar_fase_concluida(tela, fase):
     # Escurece o cenário do jogo
@@ -206,31 +269,168 @@ def desenhar_fase_concluida(tela, fase):
         fonte_grande, DOURADO,
         (centro_x, centro_y + 30 * ESCALA)
     )
+    # Exibe o saldo acumulado nas fases
+    texto(
+        tela,
+        f'Saldo acumulado: {moedas_total} moedas',
+        fonte, DOURADO,
+        (centro_x, centro_y + 70 * ESCALA)
+    )
     # Informa como continuar o jogo
     texto(
         tela, 'ENTER para continuar',
         fonte, BRANCO,
+        (centro_x, centro_y + 110 * ESCALA)
+    )
+def desenhar_vitoria(tela):
+    escurecer(tela)
+    centro_x = WINDOW_WIDTH // 2
+    centro_y = WINDOW_HEIGHT // 2
+    # Calcula a pontuação final
+    pontuacao = moedas_total * PONTOS_POR_MOEDA
+    pontuacao_maxima = (
+        len(FASES) * MOEDAS_POR_FASE * PONTOS_POR_MOEDA
+    )
+    # Título da vitória
+    texto(
+        tela, "VOCÊ ESCAPOU!",
+        fonte_grande, VERDE_FANTASMA,
+        (centro_x, centro_y - 85 * ESCALA)
+    )
+    # Informa a conclusão das quatro fases
+    texto(
+        tela, "Todas as fases concluídas!",
+        fonte, BRANCO,
+        (centro_x, centro_y - 40 * ESCALA)
+    )
+    # Exibe o saldo final
+    texto(
+        tela,
+        f"Moedas acumuladas: {moedas_total}",
+        fonte, DOURADO,
+        (centro_x, centro_y)
+    )
+    # Exibe a pontuação final
+    texto(
+        tela,
+        f"{pontuacao}/{pontuacao_maxima} PONTOS",
+        fonte_grande, DOURADO,
+        (centro_x, centro_y + 40 * ESCALA)
+    )
+    # Retorno ao menu
+    texto(
+        tela, "ENTER para voltar ao menu",
+        fonte, BRANCO,
         (centro_x, centro_y + 100 * ESCALA)
     )
 
-def desenhar_vitoria(tela):
-    escurecer(tela)
-    texto(tela, 'VOCÊ ESCAPOU!' ,fonte_grande, DOURADO, (WINDOW_WIDTH//2 , WINDOW_HEIGHT//2 - 30 * ESCALA))
-    texto(tela, "ENTER para voltar ao menu", fonte, BRANCO, (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 + 30 * ESCALA))
-# Exibe a tela de derrota quando o jogador é capturado
+# ================= SEGUNDA CHANCE =================
+# Opção selecionada na tela de derrota
+opcao_derrota = 0
+def pode_reiniciar_fase():
+    # Verifica se o jogador possui moedas suficientes
+    return moedas_total >= CUSTO_REINICIO_FASE
+def registrar_derrota():
+    global estado, opcao_derrota
+    estado = "derrota"
+    # Seleciona a primeira opção disponível
+    if pode_reiniciar_fase():
+        opcao_derrota = 0
+    else:
+        opcao_derrota = 1
+def reiniciar_fase():
+    global moedas_total, estado
+    # Impede o reinício sem saldo suficiente
+    if not pode_reiniciar_fase():
+        return False
+    # Desconta as 10 moedas do saldo acumulado
+    moedas_total -= CUSTO_REINICIO_FASE
+    # Reinicia os coletáveis obrigatórios
+    for i in range(len(pegou)):
+        pegou[i] = False
+    # Retoma a fase atual
+    estado = "jogando"
+    return True
+
 def desenhar_derrota(tela):
-    # Escurece o cenário
+    # Escurece o cenário do jogo
     escurecer(tela)
-    # Exibe a mensagem de derrota
+    centro_x = WINDOW_WIDTH // 2
+    centro_y = WINDOW_HEIGHT // 2
+    # Título da tela de derrota
     texto(
-        tela, 'VOCÊ FOI PEGO!', fonte_grande, VERMELHO,
-        (WINDOW_WIDTH//2, WINDOW_HEIGHT//2 - 15*ESCALA)
+        tela, "VOCÊ FOI PEGO!",
+        fonte_grande, VERMELHO,
+        (centro_x, centro_y - 90 * ESCALA)
     )
-    # Informa como retornar ao menu inicial
+    # Identifica a fase atual
     texto(
-        tela, 'ENTER para voltar ao menu', fonte, BRANCO,
-        (WINDOW_WIDTH//2, WINDOW_HEIGHT//2 + 30*ESCALA)
+        tela, f"Fase {FASES[fase]}",
+        fonte, BRANCO,
+        (centro_x, centro_y - 50 * ESCALA)
     )
+    # Exibe o saldo acumulado
+    texto(
+        tela, f"Saldo: {moedas_total} moedas",
+        fonte, DOURADO,
+        (centro_x, centro_y - 20 * ESCALA)
+    )
+    # Opções disponíveis
+    opcoes = [
+        f"RECOMEÇAR FASE ({CUSTO_REINICIO_FASE} MOEDAS)",
+        "VOLTAR AO MENU"
+    ]
+    # Desenha as opções
+    for i in range(len(opcoes)):
+        y = centro_y + (20 + i * 35) * ESCALA
+        # Desabilita o reinício quando não há saldo
+        if i == 0 and not pode_reiniciar_fase():
+            mensagem = opcoes[i]
+            cor = CINZA
+        # Destaca a opção selecionada
+        elif i == opcao_derrota:
+            mensagem = "> " + opcoes[i] + " <"
+            cor = DOURADO
+        else:
+            mensagem = opcoes[i]
+            cor = BRANCO
+        texto(tela, mensagem, fonte, cor, (centro_x, y))
+    # Fonte menor para as instruções
+    fonte_instrucoes = pygame.font.SysFont(
+        "consolas", 12 * ESCALA
+    )
+    # Avisa quando não há moedas suficientes
+    if not pode_reiniciar_fase():
+        texto(
+            tela, "Moedas insuficientes para recomeçar",
+            fonte_instrucoes, VERMELHO,
+            (centro_x, centro_y + 85 * ESCALA)
+        )
+    # Instruções de navegação
+    texto(
+        tela, "SETAS: navegar | ENTER: selecionar",
+        fonte_instrucoes, BRANCO,
+        (centro_x, WINDOW_HEIGHT - 15 * ESCALA)
+    )
+
+def teclas_derrota(evento):
+    global opcao_derrota
+    # Navega entre as opções disponíveis
+    if evento.key in (pygame.K_UP, pygame.K_DOWN):
+        if pode_reiniciar_fase():
+            opcao_derrota = 1 - opcao_derrota
+        else:
+            opcao_derrota = 1
+    #Confirma a opção selecionada
+    elif evento.key == pygame.K_RETURN:
+        # Recomeçar a fase
+        if opcao_derrota == 0:
+            if pode_reiniciar_fase():
+                return 0
+        # Voltar ao menu principal
+        elif opcao_derrota == 1:
+            return 1
+    return None
 
 def desenhar_telas(tela, estado, fase):
     if estado == 'fase_concluida':
@@ -259,7 +459,9 @@ def reiniciar_jogo ():
     coloridos, silhuetas = carregar_fase(fase)
     for i in range(3):
         pegou[i] = False
-    moedas = 0 
+    # Zera as moedas da fase e o saldo acumulado
+    moedas = 0
+    moedas_total = 0
     estado = 'menu'
 
 def teclas_telas (evento):
@@ -284,12 +486,10 @@ def desenhar_stamina(tela, stamina):
         pygame.draw.rect(tela, cor, (x, y, round(largura * proporcao), altura), border_radius=4 * ESCALA)
     pygame.draw.rect(tela, ROXO, (x, y, largura, altura), 2, border_radius=4 * ESCALA)
 
-
 def desenhar_hud(tela, pegou, coloridos, silhuetas, moedas):
     desenhar_barra(tela)
     desenhar_itens(tela, pegou, coloridos, silhuetas)
     desenhar_moedas(tela, moedas)
-
 
 #=================== FASE 11: DIALOGOS ==================
 PASTA_DIALOGOS = PASTA_IMAGENS / 'dialogos'
