@@ -1,15 +1,11 @@
 from math import radians
 TILESIZE = 32
-
 ROWS = 50
 COLS = 50
-
 MAP_WIDTH = COLS * TILESIZE
 MAP_HEIGHT = ROWS * TILESIZE
-
 WINDOW_WIDTH = 960
 WINDOW_HEIGHT = 540
-
 FOV = radians(60)
 RES = 4
 NUM_RAYS = WINDOW_WIDTH // RES
@@ -36,8 +32,8 @@ WALL_TEXTURES = {
 # Configurações do sistema de pontuação
 MOEDAS_POR_FASE = 30
 PONTOS_POR_MOEDA = 10
-
-
+# Custo para recomeçar a fase após uma derrota
+CUSTO_REINICIO_FASE = 10
 # Audio: volumes de 0 (silencio) a 1 (maximo).
 AUDIO_MUSIC_VOLUME = 0.30
 AUDIO_COIN_VOLUME = 0.70

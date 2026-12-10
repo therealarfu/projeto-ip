@@ -1,21 +1,77 @@
 import pygame
 import math
+from pathlib import Path
 from settings import *
 
+# Caminho da pasta de imagens dos monstros
+PASTA_MONSTROS = Path(__file__).resolve().parent / "imagens" / "monstros"
+
+# Imagens dos monstros organizadas por fase
+IMAGENS_MONSTROS = [
+    ["monstro_cad.png"],                     # CAD
+    ["monstro_sd.png"],                      # SD
+    ["monstro_md.png"],                      # MD
+    ["monstro1_ip.png", "monstro2_ip.png"]    # IP
+]
+
 class SpriteRenderer:
-    def __init__(self, player,raycaster):
+    def __init__(self, player, raycaster, fase=0):
         self.player = player
         self.raycaster = raycaster
+
+        # Calcula a distância do plano de projeção
         self.projection_distance = (
             0.5 * WINDOW_WIDTH / math.tan(0.5 * FOV)
         )
-        # Carrega a imagem do monstro preservando a transparência
-        self.image = pygame.image.load("monstro_cad.png").convert_alpha()
+
+        # Carrega as imagens dos monstros da fase atual
+        self.imagens = []
+
+        for arquivo in IMAGENS_MONSTROS[fase]:
+            caminho = PASTA_MONSTROS / arquivo
+
+            imagem = pygame.image.load(str(caminho)).convert_alpha()
+
+            self.imagens.append(imagem)
+
+        # Define o primeiro monstro como imagem padrão
+        self.image = self.imagens[0]
+
         # Obtém as dimensões originais da imagem
         self.image_width = self.image.get_width()
         self.image_height = self.image.get_height()
-        # Calcula a proporção entre largura e altura
+
+        # Calcula a proporção original
         self.aspect_ratio = self.image_width / self.image_height
+
+    def render_monstros(self, screen, monstros):
+
+        # Associa cada monstro à sua respectiva imagem
+        entidades = list(zip(monstros, self.imagens))
+
+        # Obtém o ângulo de visão do jogador
+        angle = self.player.rotationAngle
+
+        # Calcula a profundidade de cada monstro
+        def profundidade(entidade):
+            monstro = entidade[0]
+
+            dx = monstro.x - self.player.x
+            dy = monstro.y - self.player.y
+
+            return (dx * math.cos(angle) +dy * math.sin(angle))
+
+        # Ordena os monstros do mais distante ao mais próximo
+        entidades.sort(key=profundidade, reverse=True)
+
+        # Renderiza cada monstro com sua imagem correspondente
+        for monstro, imagem in entidades:
+            self.render(
+                screen,
+                monstro.x,
+                monstro.y,
+                image=imagem
+            )
 
     def render(self, screen, x, y, image=None, altura_escala=1.0):
 
