@@ -4,31 +4,30 @@
 
 # ESCAPE-CIn PUDER
 
-### NÃO É TRIVIAL.
+### Não é trivial.
+
+**TERROR • EXPLORAÇÃO • SOBREVIVÊNCIA • PIXEL ART**
+
+_Sobreviver ao primeiro período nunca foi tão difícil._
 
 ![Python](https://img.shields.io/badge/PYTHON-3-FFD447?style=for-the-badge&logo=python&logoColor=white&labelColor=21152D)
 ![Pygame](https://img.shields.io/badge/ENGINE-PYGAME-FFD447?style=for-the-badge&labelColor=21152D)
 ![Raycasting](https://img.shields.io/badge/GRAPHICS-RAYCASTING-FFD447?style=for-the-badge&labelColor=21152D)
 ![UFPE](https://img.shields.io/badge/CIn--UFPE-2026.2-FFD447?style=for-the-badge&labelColor=21152D)
 
-**TERROR • EXPLORAÇÃO • SOBREVIVÊNCIA • PIXEL ART**
+<br>
 
-_Sobreviver ao primeiro período nunca foi tão difícil._
+[![Download](https://img.shields.io/badge/BAIXAR%20O%20JOGO-FFD447?style=for-the-badge&logo=github&logoColor=21152D)](https://github.com/therealarfu/projeto-ip/archive/refs/heads/main.zip)
+[![Trailer](https://img.shields.io/badge/ASSISTIR%20TRAILER-543468?style=for-the-badge&logo=googleplay&logoColor=white)](https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link)
+[![Relatório](https://img.shields.io/badge/RELATÓRIO-543468?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1l7nPdNyb22taEiwSVceHfaSpZ_IDDu3M/view?usp=drive_link)
 
 <br>
 
-[TRAILER](#trailer-oficial) ◆
 [O JOGO](#o-semestre-ainda-não-acabou) ◆
 [FASES](#quatro-fases-nenhuma-trivial) ◆
+[MECÂNICAS](#mecânicas-de-sobrevivência) ◆
 [COMO JOGAR](#como-jogar) ◆
-[RELATÓRIO](#documentação) ◆
 [EQUIPE](#equipe-de-desenvolvimento)
-
-<br>
-
-<a href="https://github.com/therealarfu/projeto-ip/archive/refs/heads/main.zip">
-<img src="https://img.shields.io/badge/BAIXAR%20O%20JOGO-FFD447?style=for-the-badge&logo=github&logoColor=21152D" alt="Baixar o jogo">
-</a>
 
 </div>
 
@@ -40,21 +39,15 @@ _Sobreviver ao primeiro período nunca foi tão difícil._
 
 ### Quatro disciplinas. Cinco perseguidores. Uma missão.
 
-<a href="https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link">
-  <img src="imagens/menu_fundo.png" width="75%" alt="Assistir ao trailer oficial">
-</a>
+_Uma jornada pelos corredores mais assustadores do CIn._
 
-<br><br>
+<br>
 
-[![Trailer](https://img.shields.io/badge/ASSISTIR%20AO%20TRAILER%20OFICIAL-FFD447?style=for-the-badge&logo=youtube&logoColor=21152D)](https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link)
+[![Assistir ao trailer](https://img.shields.io/badge/▶%20ASSISTIR%20AO%20TRAILER%20OFICIAL-FFD447?style=for-the-badge)](https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link)
 
-_Conheça os labirintos, as ameaças e os desafios que aguardam você._
-
-**Assista ao trailer em alta qualidade.**
+<sub>Assista ao vídeo completo em alta qualidade.</sub>
 
 </div>
-
----
 
 ## O semestre ainda não acabou
 
@@ -177,8 +170,8 @@ Nem toda ameaça pode ser resolvida com uma demonstração matemática.
 
 <div align="center">
 
-<img src="imagens/dialogos/ip_1.png" width="48%" alt="Diálogo de IP">
-<img src="imagens/dialogos/ip_3.png" width="48%" alt="Diálogo de IP">
+<img src="imagens/dialogos/ip_1.png" width="48%" alt="Professor Ricardo">
+<img src="imagens/dialogos/ip_2.png" width="48%" alt="Professor Márcio">
 
 </div>
 
@@ -266,25 +259,7 @@ Se possuir moedas suficientes, você poderá reiniciar a fase atual sem perder t
 
 **Sobreviver também exige estratégia.**
 
----
-
-## Conheça seus perseguidores
-
-<div align="center">
-
-<img src="imagens/monstros/monstro_cad.png" width="17%" alt="Prazo Final">
-<img src="imagens/monstros/monstro_sd.png" width="17%" alt="Computador de 8 bits">
-<img src="imagens/monstros/monstro_md.png" width="17%" alt="Messi matemático">
-<img src="imagens/monstros/monstro1_ip.png" width="17%" alt="Python azul">
-<img src="imagens/monstros/monstro2_ip.png" width="17%" alt="Python amarelo">
-
-_Eles sabem encontrar você. Resta descobrir como escapar._
-
-</div>
-
----
-
-## Galeria
+## Arte e identidade visual
 
 <div align="center">
 
@@ -297,10 +272,6 @@ _Eles sabem encontrar você. Resta descobrir como escapar._
 _Personagens, referências acadêmicas e uma identidade visual inspirada em pixel art._
 
 </div>
-
-<!-- ADICIONAR CAPTURAS REAIS DE GAMEPLAY NESTA SEÇÃO -->
-
----
 
 ## Como jogar
 
@@ -414,23 +385,23 @@ O relatório oficial apresenta a arquitetura do jogo, os algoritmos de persegui�
 
 <div align="center">
 
-### GRUPO 01
+![Equipe](https://img.shields.io/badge/EQUIPE-GRUPO%2001-FFD447?style=for-the-badge&labelColor=21152D)
 
-|         Desenvolvedores         |
-| :-----------------------------: |
-|     Arthur Torres de Morais     |
-|         Davi Neves Maia         |
-|       Felipe Rafael Leite       |
-|         Leonardo Malta          |
-|         Luiz Leite Neto         |
-| Manoel Alves de Oliveira Júnior |
-|     Pedro Henrique Pimentel     |
+### Desenvolvedores
+
+**Arthur Torres de Morais** • **Davi Neves Maia**
+
+**Felipe Rafael Leite** • **Leonardo Malta**
+
+**Luiz Leite Neto** • **Manoel Alves de Oliveira Júnior**
+
+**Pedro Henrique Pimentel**
 
 <br>
 
-**UNIVERSIDADE FEDERAL DE PERNAMBUCO**
+### Universidade Federal de Pernambuco
 
-Centro de Informática — CIn
+**Centro de Informática — CIn**
 
 Bacharelado em Ciência da Computação
 
@@ -448,14 +419,16 @@ Recife, Pernambuco — Brasil
 <img src="imagens/moeda_cin.png" width="70" alt="Moeda CIn">
 <img src="imagens/monstros/monstro2_ip.png" width="90" alt="Python amarelo">
 
-<br>
-
 ### O primeiro período pode até acabar.
 
-### Mas escapar não é trivial.
+## Mas escapar não é trivial.
 
-![ESCAPE-CIn PUDER](https://img.shields.io/badge/ESCAPE--CIn%20PUDER-2026-FFD447?style=for-the-badge&labelColor=21152D)
+[![Jogar](https://img.shields.io/badge/ACEITE%20O%20DESAFIO-FFD447?style=for-the-badge&logo=github&logoColor=21152D)](https://github.com/therealarfu/projeto-ip/archive/refs/heads/main.zip)
 
-<sub>Desenvolvido por estudantes do Centro de Informática da UFPE.</sub>
+<br>
+
+<sub>Desenvolvido por estudantes do Centro de Informática da UFPE • 2026</sub>
+
+[Voltar ao início](#escape-cin-puder)
 
 </div>
