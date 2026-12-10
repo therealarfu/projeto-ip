@@ -28,6 +28,11 @@ WALL_TEXTURES = {
     10: "wall0106.tga",  # Rocha escura: porao.
     11: "wall0118.tga",  # Metal liso: portas seladas decorativas.
     12: "wall0054.tga",  # Aviso: acesso a areas perigosas.
+        # Novas texturas do CIn
+    13: "wall0126.tga",  # Parede de laboratorio
+    14: "wall0127.tga",  # Porta enferrujada
+    15: "wall0128.tga",  # Servidores
+    16: "wall0129.tga",  # Monitor danificado
 }
 # Configurações do sistema de pontuação
 MOEDAS_POR_FASE = 30
