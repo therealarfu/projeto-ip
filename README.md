@@ -31,21 +31,19 @@ _Sobreviver ao primeiro período nunca foi tão difícil._
 
 </div>
 
----
-
 ## Trailer oficial
 
 <div align="center">
 
 ### Quatro disciplinas. Cinco perseguidores. Uma missão.
 
-_Uma jornada pelos corredores mais assustadores do CIn._
+<a href="https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link">
+  <img src="https://github.com/user-attachments/assets/e5073d93-7122-4eea-9a7a-a61f95378fd5" width="85%" alt="ESCAPE-CIn PUDER — Trailer oficial">
+</a>
 
 <br>
 
-[![Assistir ao trailer](https://img.shields.io/badge/▶%20ASSISTIR%20AO%20TRAILER%20OFICIAL-FFD447?style=for-the-badge)](https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link)
-
-<sub>Assista ao vídeo completo em alta qualidade.</sub>
+*Clique na imagem para assistir ao trailer oficial.*
 
 </div>
 
