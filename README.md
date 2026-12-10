@@ -40,9 +40,17 @@ _Sobreviver ao primeiro período nunca foi tão difícil._
 
 ### Quatro disciplinas. Cinco perseguidores. Uma missão.
 
-<!-- INSERIR AQUI O LINK DO TRAILER GERADO PELO GITHUB -->
+<a href="https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link">
+  <img src="imagens/menu_fundo.png" width="75%" alt="Assistir ao trailer oficial">
+</a>
 
-_Trailer oficial em breve._
+<br><br>
+
+[![Trailer](https://img.shields.io/badge/ASSISTIR%20AO%20TRAILER%20OFICIAL-FFD447?style=for-the-badge&logo=youtube&logoColor=21152D)](https://drive.google.com/file/d/1U57qYu9Zr0d7N8GnQ6v8PxEzVpdy5i4z/view?usp=drive_link)
+
+_Conheça os labirintos, as ameaças e os desafios que aguardam você._
+
+**Assista ao trailer em alta qualidade.**
 
 </div>
 
