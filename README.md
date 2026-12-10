@@ -1,81 +1,449 @@
-# PROJETO IP
+<div align="center">
 
-## 12/11/2026 — Primeira reunião
+<img src="imagens/menu_fundo.png" width="100%" alt="ESCAPE-CIn PUDER">
 
-- Definição do tema: Desafios do Primeiro Período.
-- Algoritmo a ser implementado: Raycasting.
-- Definição das disciplinas como fases do jogo.
-- Ideia de enfrentar um desafio proposto pelo professor em cada fase.
-- Na fase de Stefan, após vencer, o jogador visualizaria a ponte.
+# ESCAPE-CIn PUDER
 
-## 16/11/2026
+### NÃO É TRIVIAL.
 
-- Implementação da primeira versão do raycasting.
-- Vídeo utilizado: https://www.youtube.com/watch?v=E18bSJezaUE
+![Python](https://img.shields.io/badge/PYTHON-3-FFD447?style=for-the-badge&logo=python&logoColor=white&labelColor=21152D)
+![Pygame](https://img.shields.io/badge/ENGINE-PYGAME-FFD447?style=for-the-badge&labelColor=21152D)
+![Raycasting](https://img.shields.io/badge/GRAPHICS-RAYCASTING-FFD447?style=for-the-badge&labelColor=21152D)
+![UFPE](https://img.shields.io/badge/CIn--UFPE-2026.2-FFD447?style=for-the-badge&labelColor=21152D)
 
-## 25/11/2026
+**TERROR • EXPLORAÇÃO • SOBREVIVÊNCIA • PIXEL ART**
 
-- Adição da colisão entre o jogador e as paredes.
+_Sobreviver ao primeiro período nunca foi tão difícil._
 
-## 29/11/2026
+<br>
 
-- Implementação do algoritmo A\* do monstro.
-- Vídeo utilizado: https://www.youtube.com/watch?v=fTtYzHfGlyk&t=4198s
+[TRAILER](#trailer-oficial) ◆
+[O JOGO](#o-semestre-ainda-não-acabou) ◆
+[FASES](#quatro-fases-nenhuma-trivial) ◆
+[COMO JOGAR](#como-jogar) ◆
+[RELATÓRIO](#documentação) ◆
+[EQUIPE](#equipe-de-desenvolvimento)
 
-## 30/11/2026
+<br>
 
-- Implementação da movimentação do monstro em perseguição ao jogador.
-- Adição do ambiente de testes 2D para visualização.
+<a href="https://github.com/therealarfu/projeto-ip/archive/refs/heads/main.zip">
+<img src="https://img.shields.io/badge/BAIXAR%20O%20JOGO-FFD447?style=for-the-badge&logo=github&logoColor=21152D" alt="Baixar o jogo">
+</a>
 
-## 03/12/2026
+</div>
 
-- Adição das texturas das paredes.
-- Implementação da iluminação.
-- Desenvolvimento do novo mapa da fase 1.
-- Aumento da resolução do jogo.
+---
 
-## 04/12/2026
+## Trailer oficial
 
-- Implementação da detecção de colisão entre o monstro e o jogador.
-- Atualização do ambiente de testes 2D.
+<div align="center">
 
-## 05/12/2026 a 07/12/2026
+### Quatro disciplinas. Cinco perseguidores. Uma missão.
 
-- Implementação do HUD.
-- Implementação do menu inicial.
-- Definição do nome do jogo: Colete e corra: Não é trivial.
-- Implementação da renderização do sprite do monstro.
-- Implementação da perspectiva e da oclusão dos sprites pelas paredes.
-- Otimização da renderização de sprites próximos ao jogador.
-- Implementação da tela de derrota.
-- Implementação da reinicialização da partida.
-- Adição das imagens dos coletáveis das quatro fases.
-- Implementação do sistema de coleta por proximidade.
-- Integração das funcionalidades desenvolvidas nas diferentes branches.
+<!-- INSERIR AQUI O LINK DO TRAILER GERADO PELO GITHUB -->
 
-## 08/12/2026
+_Trailer oficial em breve._
 
-- Implementação e integração da distribuição aleatória dos coletáveis pelo labirinto.
-- Adição de 30 moedas distribuídas aleatoriamente.
-- Utilização da distância de Manhattan para estabelecer uma distância mínima entre os coletáveis e a posição inicial do jogador.
-- Implementação do sorteio de posições sem repetição.
-- Modularização do sistema de geração dos coletáveis.
-- Adaptação do gerador para os objetos específicos das quatro fases.
-- Implementação da conclusão da fase CAD após a coleta dos três objetos obrigatórios.
-- Implementação da tela de vitória da fase.
-- Implementação do sistema de pontuação, atribuindo 10 pontos por moeda coletada.
-- Implementação do retorno ao menu após a vitória.
-- Criação e implementação de uma moeda personalizada com o símbolo do CIn.
-- Atualização do ícone de moedas no HUD.
-- Implementação da animação de rotação das moedas utilizando funções trigonométricas.
-- Correção da renderização das fatias dos sprites.
-- Testes de funcionamento da fase CAD.
-- Adicionado música para o MENU e para o jogo
-- Adicionado efeitos sonoros para moedas, coletáveis, nivan e ao menu
-- Adicionado efeito de nervosismo ao ficar perto do monstro
-- Adicionado sistema de STAMINA
-- Reformulação da movimentação do jogo (WASD + MOUSE)
-- Adicionado suporte para controle
-- Adicionado Tela Cheia
-- Mudança na posição inicial do monstro
-- Monstro fica mais rápido ao jogador pegar itens
+</div>
+
+---
+
+## O semestre ainda não acabou
+
+O primeiro período chegou ao fim. Ou quase.
+
+Os corredores do CIn se transformaram em labirintos, os desafios das disciplinas ganharam vida e os objetos necessários para concluir o semestre estão espalhados por lugares desconhecidos.
+
+Explore, colete, corra e sobreviva.
+
+Mas cuidado: **você não está sozinho.**
+
+**ESCAPE-CIn PUDER: Não é trivial** é um jogo de terror e exploração em primeira pessoa, inspirado nas experiências dos estudantes de Ciência da Computação do Centro de Informática da Universidade Federal de Pernambuco.
+
+Desenvolvido em Python com Pygame, o jogo combina uma estética retrô com renderização em 2.5D, labirintos personalizados e inimigos capazes de perseguir e antecipar os movimentos do jogador.
+
+<div align="center">
+
+| FASES  | MONSTROS | ITENS TEMÁTICOS | MOEDAS  | PONTUAÇÃO MÁXIMA |
+| :----: | :------: | :-------------: | :-----: | :--------------: |
+| **04** |  **05**  |     **12**      | **120** |    **1.200**     |
+
+</div>
+
+---
+
+## Quatro fases. Nenhuma trivial.
+
+Cada disciplina representa um novo desafio, com seus próprios labirintos, objetos, personagens, texturas, trilhas sonoras e ameaças.
+
+### 01 — Concepção de Artefatos Digitais
+
+![CAD](https://img.shields.io/badge/FASE%2001-CAD-FFD447?style=for-the-badge&labelColor=21152D)
+
+<table>
+<tr>
+<td width="65%">
+<img src="imagens/dialogos/cad_1.png" width="100%" alt="Professor Alex">
+</td>
+<td width="35%" align="center">
+<img src="imagens/monstros/monstro_cad.png" width="180" alt="Prazo Final">
+<br>
+<b>Prazo Final</b>
+</td>
+</tr>
+</table>
+
+#### O prazo final
+
+O prazo de entrega está se aproximando. Recupere os elementos necessários para concluir seu projeto antes que seja tarde demais.
+
+**Professor:** Alex
+
+**Missão:** encontrar o REDU, o protótipo e o manual de utilização.
+
+**Ameaça:** o Prazo Final.
+
+---
+
+### 02 — Sistemas Digitais
+
+![SD](https://img.shields.io/badge/FASE%2002-SD-FFD447?style=for-the-badge&labelColor=21152D)
+
+<table>
+<tr>
+<td width="65%">
+<img src="imagens/dialogos/sd_1.png" width="100%" alt="Professor Stefan">
+</td>
+<td width="35%" align="center">
+<img src="imagens/monstros/monstro_sd.png" width="180" alt="Computador de 8 bits">
+<br>
+<b>Computador de 8 bits</b>
+</td>
+</tr>
+</table>
+
+#### Circuito fora de controle
+
+A lógica digital precisa ser restaurada, mas algo está percorrendo os corredores.
+
+**Professor:** Stefan
+
+**Missão:** recuperar as portas lógicas AND, OR e NOT.
+
+**Ameaça:** um computador de 8 bits fora de controle.
+
+---
+
+### 03 — Matemática Discreta
+
+![MD](https://img.shields.io/badge/FASE%2003-MD-FFD447?style=for-the-badge&labelColor=21152D)
+
+<table>
+<tr>
+<td width="65%">
+<img src="imagens/dialogos/md_1.png" width="100%" alt="Professor Nivan">
+</td>
+<td width="35%" align="center">
+<img src="imagens/monstros/monstro_md.png" width="180" alt="Messi matemático">
+<br>
+<b>Messi matemático</b>
+</td>
+</tr>
+</table>
+
+#### Uma variável fora de controle
+
+Nem toda ameaça pode ser resolvida com uma demonstração matemática.
+
+**Professor:** Nivan
+
+**Missão:** recuperar o Tablito, o número 41 e o escudo do Santa Cruz.
+
+**Ameaça:** Messi corrompido pelo MOD.
+
+---
+
+### 04 — Introdução à Programação
+
+![IP](https://img.shields.io/badge/FASE%2004-IP-FFD447?style=for-the-badge&labelColor=21152D)
+
+<div align="center">
+
+<img src="imagens/dialogos/ip_1.png" width="48%" alt="Diálogo de IP">
+<img src="imagens/dialogos/ip_3.png" width="48%" alt="Diálogo de IP">
+
+</div>
+
+#### O último desafio
+
+Você está perto de concluir o semestre. Entretanto, desta vez, não existe apenas um perseguidor.
+
+Enquanto uma criatura busca sua posição atual, a outra tenta antecipar seus movimentos e encontrar trajetórias alternativas.
+
+**Professores:** Ricardo e Márcio
+
+**Missão:** recuperar o teclado, o GitHub e o VS Code.
+
+**Ameaças:** duas cobras Python.
+
+<div align="center">
+
+<table>
+<tr>
+<td width="50%" align="center">
+<img src="imagens/monstros/monstro1_ip.png" width="190" alt="Python azul">
+<br>
+<b>Python azul</b>
+<br>
+<sub>Perseguição direta</sub>
+</td>
+<td width="50%" align="center">
+<img src="imagens/monstros/monstro2_ip.png" width="190" alt="Python amarelo">
+<br>
+<b>Python amarelo</b>
+<br>
+<sub>Perseguição preditiva</sub>
+</td>
+</tr>
+</table>
+
+**Dois inimigos. Duas estratégias. Você consegue escapar?**
+
+</div>
+
+---
+
+## Mecânicas de sobrevivência
+
+|     | Funcionalidade              | Descrição                                                    |
+| :-: | :-------------------------- | :----------------------------------------------------------- |
+| 🗺️  | **Exploração**              | Quatro labirintos personalizados para explorar.              |
+| 👁️  | **Primeira pessoa**         | Renderização em 2.5D por meio de Raycasting.                 |
+| 🧠  | **Perseguição inteligente** | Inimigos que buscam caminhos e antecipam movimentos.         |
+| ⚡  | **Stamina**                 | Gerencie sua energia para escapar dos monstros.              |
+| 🧭  | **Minimapa**                | Oriente-se pelos corredores do labirinto.                    |
+| 🎧  | **Áudio imersivo**          | Trilhas sonoras específicas para cada fase.                  |
+| 💡  | **Iluminação dinâmica**     | O ambiente reage à proximidade dos perseguidores.            |
+| 🎲  | **Distribuição aleatória**  | Os objetos aparecem em diferentes posições a cada tentativa. |
+| 🎮  | **Gamepad**                 | Suporte a teclado, mouse e controle.                         |
+| 🏆  | **Pontuação**               | Acumule moedas e busque a pontuação máxima.                  |
+| 🔄  | **Segunda chance**          | Utilize suas moedas para reiniciar uma fase.                 |
+
+---
+
+## Cada moeda conta
+
+<table>
+<tr>
+<td width="30%" align="center">
+<img src="imagens/moeda_cin.png" width="180" alt="Moeda do CIn">
+</td>
+<td>
+<h3>Mais do que pontos. Uma chance de sobreviver.</h3>
+<p>As moedas do CIn estão espalhadas pelos quatro labirintos. Colete-as durante sua jornada e utilize-as estrategicamente.</p>
+<ul>
+<li>30 moedas disponíveis por fase.</li>
+<li>10 pontos por moeda.</li>
+<li>Saldo acumulativo entre as fases.</li>
+<li>Segunda chance pelo custo de 10 moedas.</li>
+<li>Pontuação máxima de 1.200 pontos.</li>
+</ul>
+</td>
+</tr>
+</table>
+
+Foi capturado?
+
+Se possuir moedas suficientes, você poderá reiniciar a fase atual sem perder todo o progresso das fases anteriores.
+
+**Sobreviver também exige estratégia.**
+
+---
+
+## Conheça seus perseguidores
+
+<div align="center">
+
+<img src="imagens/monstros/monstro_cad.png" width="17%" alt="Prazo Final">
+<img src="imagens/monstros/monstro_sd.png" width="17%" alt="Computador de 8 bits">
+<img src="imagens/monstros/monstro_md.png" width="17%" alt="Messi matemático">
+<img src="imagens/monstros/monstro1_ip.png" width="17%" alt="Python azul">
+<img src="imagens/monstros/monstro2_ip.png" width="17%" alt="Python amarelo">
+
+_Eles sabem encontrar você. Resta descobrir como escapar._
+
+</div>
+
+---
+
+## Galeria
+
+<div align="center">
+
+<img src="imagens/dialogos/cad_2.png" width="48%" alt="Universo de CAD">
+<img src="imagens/dialogos/sd_2.png" width="48%" alt="Universo de Sistemas Digitais">
+
+<img src="imagens/dialogos/md_2.png" width="48%" alt="Universo de Matemática Discreta">
+<img src="imagens/dialogos/ip_2.png" width="48%" alt="Universo de Introdução à Programação">
+
+_Personagens, referências acadêmicas e uma identidade visual inspirada em pixel art._
+
+</div>
+
+<!-- ADICIONAR CAPTURAS REAIS DE GAMEPLAY NESTA SEÇÃO -->
+
+---
+
+## Como jogar
+
+### Requisitos
+
+- Python 3
+- Pygame
+- Git (opcional)
+
+### Opção 1 — Download direto
+
+<div align="center">
+
+<a href="https://github.com/therealarfu/projeto-ip/archive/refs/heads/main.zip">
+<img src="https://img.shields.io/badge/DOWNLOAD-ESCAPE--CIn%20PUDER-FFD447?style=for-the-badge&logo=github&logoColor=white&labelColor=21152D" alt="Baixar ESCAPE-CIn PUDER">
+</a>
+
+</div>
+
+1. Baixe o arquivo ZIP.
+2. Extraia os arquivos em uma pasta.
+3. Abra um terminal dentro da pasta do projeto.
+4. Instale a biblioteca Pygame:
+
+```bash
+python -m pip install pygame
+```
+
+5. Execute o jogo:
+
+```bash
+python main.py
+```
+
+### Opção 2 — Clonar o repositório
+
+```bash
+git clone https://github.com/therealarfu/projeto-ip.git
+cd projeto-ip
+python -m pip install pygame
+python main.py
+```
+
+### Controles
+
+<div align="center">
+
+|     Comando     | Ação                 |
+| :-------------: | :------------------- |
+| `W` `A` `S` `D` | Movimentação         |
+|      Mouse      | Rotação da câmera    |
+|     `Shift`     | Correr               |
+|     `↑` `↓`     | Navegação nos menus  |
+|     `Enter`     | Confirmar e avançar  |
+|      `ESC`      | Pausar ou continuar  |
+|      `F11`      | Alternar tela cheia  |
+|     Gamepad     | Controle alternativo |
+
+</div>
+
+---
+
+## Por trás do jogo
+
+Desenvolvido integralmente em Python, ESCAPE-CIn PUDER combina programação, matemática, computação gráfica, algoritmos e design de jogos.
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-21152D?style=for-the-badge&logo=python&logoColor=FFD447)
+![Pygame](https://img.shields.io/badge/Pygame-21152D?style=for-the-badge)
+![Git](https://img.shields.io/badge/Git-21152D?style=for-the-badge&logo=git&logoColor=FFD447)
+![GitHub](https://img.shields.io/badge/GitHub-21152D?style=for-the-badge&logo=github&logoColor=FFD447)
+![VS Code](https://img.shields.io/badge/VS%20Code-21152D?style=for-the-badge)
+
+</div>
+
+O projeto explora conceitos como:
+
+- Raycasting e renderização em 2.5D.
+- Algoritmos de busca A\* e BFS.
+- Distância de Manhattan.
+- Programação orientada a objetos e herança.
+- Trigonometria e projeção em perspectiva.
+- Renderização, animação e oclusão de sprites.
+- Gerenciamento de estados do jogo.
+- Desenvolvimento colaborativo com Git e GitHub.
+
+---
+
+## Documentação
+
+O relatório acadêmico apresenta a arquitetura do projeto, os algoritmos, as tecnologias utilizadas, a divisão de trabalho, os desafios enfrentados e as lições aprendidas durante o desenvolvimento.
+
+<div align="center">
+
+<!-- INSERIR AQUI O LINK PÚBLICO DO RELATÓRIO -->
+
+![Relatório](https://img.shields.io/badge/RELATÓRIO%20DO%20PROJETO-FFD447?style=for-the-badge)
+
+_Relatório acadêmico — Introdução à Programação, 2026.2._
+
+</div>
+
+---
+
+## Equipe de desenvolvimento
+
+<div align="center">
+
+### GRUPO 01
+
+|         Desenvolvedores         |
+| :-----------------------------: |
+|     Arthur Torres de Morais     |
+|         Davi Neves Maia         |
+|       Felipe Rafael Leite       |
+|         Leonardo Malta          |
+|         Luiz Leite Neto         |
+| Manoel Alves de Oliveira Júnior |
+|     Pedro Henrique Pimentel     |
+
+<br>
+
+**UNIVERSIDADE FEDERAL DE PERNAMBUCO**
+
+Centro de Informática — CIn
+
+Bacharelado em Ciência da Computação
+
+Introdução à Programação — 2026.2
+
+Recife, Pernambuco — Brasil
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="imagens/monstros/monstro1_ip.png" width="90" alt="Python azul">
+<img src="imagens/moeda_cin.png" width="70" alt="Moeda CIn">
+<img src="imagens/monstros/monstro2_ip.png" width="90" alt="Python amarelo">
+
+<br>
+
+### O primeiro período pode até acabar.
+
+### Mas escapar não é trivial.
+
+![ESCAPE-CIn PUDER](https://img.shields.io/badge/ESCAPE--CIn%20PUDER-2026-FFD447?style=for-the-badge&labelColor=21152D)
+
+<sub>Desenvolvido por estudantes do Centro de Informática da UFPE.</sub>
+
+</div>
