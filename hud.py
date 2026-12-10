@@ -148,19 +148,34 @@ def desenhar_moedas(tela, moedas):
 VERDE_FANTASMA = (140, 255, 170)
 estado = 'menu'
 opcao = 0 
+# Imagem de fundo do menu (o corredor com o nome do jogo)
+fundo_menu = pygame.image.load(str(PASTA_IMAGENS / 'menu_fundo.png'))
+fundo_menu = pygame.transform.smoothscale(fundo_menu, (WINDOW_WIDTH, WINDOW_HEIGHT))  # ocupa a tela inteira
+PRETO = (0, 0, 0)
+
+def texto_com_sombra(tela, mensagem, fonte, cor, centro):
+    # desenha o texto preto um pouco deslocado e depois o colorido por cima
+    texto(tela, mensagem, fonte, PRETO, (centro[0] + 2 * ESCALA, centro[1] + 2 * ESCALA))
+    texto(tela, mensagem, fonte, cor, centro)
+
+def desenhar_setas(tela, centro_y, largura_texto):
+    # setinhas amarelas dos dois lados da opção escolhida
+    tam = 6 * ESCALA
+    esquerda = WINDOW_WIDTH//2 - largura_texto//2 - 12 * ESCALA
+    direita = WINDOW_WIDTH//2 + largura_texto//2 + 12 * ESCALA
+    pygame.draw.polygon(tela, DOURADO, [(esquerda - tam, centro_y - tam), (esquerda, centro_y), (esquerda - tam, centro_y + tam)])
+    pygame.draw.polygon(tela, DOURADO, [(direita + tam, centro_y - tam), (direita, centro_y), (direita + tam, centro_y + tam)])
+
 def desenhar_menu(tela , opcao):
-    tela.fill(ROXO_ESCURO)
-    texto(tela, 'ESCAPE-CIn PUDER', fonte_grande, VERDE_FANTASMA,
-      (WINDOW_WIDTH//2, WINDOW_HEIGHT//3))
-    texto(tela, 'Não é trivial', fonte, BRANCO,
-      (WINDOW_WIDTH//2, WINDOW_HEIGHT//3 + 60))
+    tela.blit(fundo_menu, (0, 0))  # o titulo ja vem na imagem
     opcoes = ['JOGAR' , 'SAIR']
     for i in range(2):
-        y = WINDOW_HEIGHT//2 + (20 + i * 40) * ESCALA
+        y = WINDOW_HEIGHT * 470 // 640 + i * 29 * ESCALA  # mesma altura das opcoes da imagem
         if i == opcao:
-            texto(tela, '> ' + opcoes[i] + ' <', fonte , DOURADO, (WINDOW_WIDTH//2 , y))
+            texto_com_sombra(tela, opcoes[i], fonte, DOURADO, (WINDOW_WIDTH//2 , y))
+            desenhar_setas(tela, y, fonte.size(opcoes[i])[0])
         else:
-            texto(tela, opcoes[i], fonte, CINZA, (WINDOW_WIDTH//2 , y))
+            texto_com_sombra(tela, opcoes[i], fonte, BRANCO, (WINDOW_WIDTH//2 , y))
 def teclas_menu(evento):
     global opcao, estado, rodando, fala
     if evento.key == pygame.K_UP or evento.key == pygame.K_DOWN:
