@@ -349,8 +349,7 @@ Desenvolvido integralmente em Python, ESCAPE-CIn PUDER combina programação, ma
 O projeto explora conceitos como:
 
 - Raycasting e renderização em 2.5D.
-- Algoritmos de busca A\* e BFS.
-- Distância de Manhattan.
+- Algoritmos de busca A\*
 - Programação orientada a objetos e herança.
 - Trigonometria e projeção em perspectiva.
 - Renderização, animação e oclusão de sprites.
