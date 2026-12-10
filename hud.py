@@ -1,4 +1,5 @@
 #================== FASE 0: comeco do hud ====================
+from settings import COLS, MINIMAP_CELL_SIZE, MINIMAP_MARGIN, MINIMAP_PADDING
 import pygame
 from settings import (
     WINDOW_WIDTH,
@@ -130,7 +131,7 @@ def desenhar_moedas(tela, moedas):
     retangulo_texto = imagem_moedas.get_rect(
         topright=(
             WINDOW_WIDTH - 10 * ESCALA,
-            10 * ESCALA
+            MINIMAP_MARGIN + COLS * MINIMAP_CELL_SIZE + 2 * MINIMAP_PADDING + 10
         )
     )
     # Posiciona a moeda à esquerda do contador

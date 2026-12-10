@@ -6,9 +6,11 @@ from pathlib import Path
 class RayCaster:
     def __init__(self, player, map):
         assets_path = Path(__file__).parent / "assets"
+        # Carrega apenas os materiais presentes na fase atual.
+        wall_ids = {value for row in map.grid for value in row if value != 0}
         self.wall_textures = {
-            wall_id: pygame.image.load(str(assets_path / filename)).convert()
-            for wall_id, filename in WALL_TEXTURES.items()
+            wall_id: pygame.image.load(str(assets_path / WALL_TEXTURES[wall_id])).convert()
+            for wall_id in wall_ids
         }
         self.rays = []
         self.player = player

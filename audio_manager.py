@@ -7,7 +7,7 @@ from settings import (
     AUDIO_MUSIC_VOLUME, AUDIO_COIN_VOLUME, AUDIO_ITEM_VOLUME,
     AUDIO_CLOSE_MAX_VOLUME, ENEMY_CLOSE_DISTANCE, ENEMY_FAR_DISTANCE,
     ENEMY_PROXIMITY_RESPONSE, AUDIO_MENU_VOLUME, AUDIO_RESULT_VOLUME,
-    MOEDAS_POR_FASE,
+    MOEDAS_POR_FASE, PHASE_MUSIC,
 )
 
 
@@ -15,6 +15,7 @@ class AudioManager:
     def __init__(self):
         self.pasta = Path(__file__).resolve().parent / "soundtrack"
         self.estado = None
+        self.fase = 0
         self.musica_atual = None
         self.proximidade = 0.0
         self.disponivel = False
@@ -40,11 +41,13 @@ class AudioManager:
         }
         self.disponivel = True
 
-    def atualizar_estado(self, estado):
-        if estado == self.estado:
+    def atualizar_estado(self, estado, fase=0):
+        if estado == self.estado and fase == self.fase:
             return
         # Guarda o estado anterior
         estado_anterior = self.estado
+        fase_anterior = self.fase
+        self.fase = fase
         self.estado = estado
         # Pausa a trilha sonora e os efeitos da partida
         if estado == "pausa":
@@ -55,7 +58,7 @@ class AudioManager:
                     canal.pause()
             return
         # Retoma os sons do ponto em que foram pausados
-        if estado_anterior == "pausa" and estado == "jogando":
+        if estado_anterior == "pausa" and estado == "jogando" and fase_anterior == fase:
             if self.disponivel:
                 pygame.mixer.music.unpause()
                 self.canal_close.unpause()
@@ -72,7 +75,7 @@ class AudioManager:
             return
         # Dialogos mantem a trilha de introducao; telas finais ficam sem trilha.
         musica = ("menu" if estado in ("menu", "dialogo")
-                  else "game" if estado == "jogando" else None)
+                  else PHASE_MUSIC[fase % len(PHASE_MUSIC)] if estado == "jogando" else None)
         if musica != self.musica_atual:
             pygame.mixer.music.stop()
             if musica is not None:

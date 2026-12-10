@@ -16,6 +16,7 @@ class Player:
         self.stamina = STAMINA_MAX
         self.is_sprinting = False
         self.is_moving = False
+        self.sprint_exhausted = False
 
     def update(self, dt, map, mouse_dx=0, controls_enabled=True, gamepad=None):
         dt = max(0.0, dt)
@@ -48,7 +49,12 @@ class Player:
         forward = self.walkDirection / max(1.0, length)
         sideways = strafe / max(1.0, length)
         # Se a stamina acabar no meio do frame, so esse trecho recebe o bonus.
-        sprint_time = min(dt, self.stamina / STAMINA_DRAIN_RATE) if sprint_pressed and length else 0.0
+        if self.stamina <= 0.0:
+            self.sprint_exhausted = True
+        elif not sprint_pressed:
+            self.sprint_exhausted = False
+        sprint_time = (min(dt, self.stamina / STAMINA_DRAIN_RATE)
+                       if sprint_pressed and length and not self.sprint_exhausted else 0.0)
         step = self.moveSpeed * (dt + (PLAYER_SPRINT_MULTIPLIER - 1.0) * sprint_time)
         dx = (math.cos(self.rotationAngle) * forward - math.sin(self.rotationAngle) * sideways) * step
         dy = (math.sin(self.rotationAngle) * forward + math.cos(self.rotationAngle) * sideways) * step
@@ -64,8 +70,15 @@ class Player:
         self.is_sprinting = self.is_moving and sprint_time > 0
         if self.is_sprinting:
             self.stamina = max(0.0, self.stamina - STAMINA_DRAIN_RATE * sprint_time)
+            if self.stamina <= 1e-8:
+                self.stamina = 0.0
+                self.sprint_exhausted = True
         elif not self.is_moving:
             self.stamina = min(STAMINA_MAX, self.stamina + STAMINA_REGEN_RATE * dt)
+        else:
+            # Caminhar recupera lentamente, inclusive apos esgotar a corrida.
+            # Depois de esgotar, solte a tecla de corrida antes de correr de novo.
+            self.stamina = min(STAMINA_MAX, self.stamina + STAMINA_WALK_REGEN_RATE * dt)
 
     def render(self, screen):
         pygame.draw.circle(screen, (255, 0, 0), (self.x, self.y), self.radius)

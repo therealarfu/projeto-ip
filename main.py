@@ -30,7 +30,7 @@ clock = pygame.time.Clock()
 # Define o menu como estado inicial do jogo
 hud.estado = "menu"
 audio = AudioManager()
-audio.atualizar_estado(hud.estado)
+audio.atualizar_estado(hud.estado, hud.fase)
 controle = Gamepad()
 
 # Cria as entidades e os renderizadores de uma nova partida
@@ -213,6 +213,7 @@ while hud.rodando or audio.menu_ocupado():
     if hud.estado == "jogando":
         # Movimenta o jogador e o monstro
         player.update(dt, map, mouse_dx=mouse_dx, controls_enabled=janela_ativa, gamepad=entrada_controle)
+        map.minimapa.update(player)
         # Atualiza a velocidade de todos os monstros
         for monstro in monstros:
             monstro.atualizar_velocidade(
@@ -262,7 +263,7 @@ while hud.rodando or audio.menu_ocupado():
         configurar_mouse(False)
 
     # Sincroniza tambem transicoes causadas por captura ou ultima coleta.
-    audio.atualizar_estado(hud.estado)
+    audio.atualizar_estado(hud.estado, hud.fase)
     # Identifica o monstro mais próximo do jogador
     monstro_proximo = min(monstros,key=lambda m: ((m.x - player.x)**2 +(m.y - player.y)**2))
 
@@ -291,6 +292,7 @@ while hud.rodando or audio.menu_ocupado():
 
         # Renderiza todos os monstros da fase
         sprite_renderer.render_monstros(screen, monstros)
+        map.minimapa.draw(screen, player)
         hud.desenhar_hud(screen, hud.pegou, hud.coloridos,hud.silhuetas, hud.moedas_total)
         hud.desenhar_stamina(screen, player.stamina)
         hud.desenhar_telas(screen, hud.estado, hud.fase)

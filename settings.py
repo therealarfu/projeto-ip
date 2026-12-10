@@ -33,6 +33,16 @@ WALL_TEXTURES = {
     14: "wall0127.tga",  # Porta enferrujada
     15: "wall0128.tga",  # Servidores
     16: "wall0129.tga",  # Monitor danificado
+    17: "wall0001.tga",
+    18: "wall0108.tga",
+    19: "wall0109.tga",
+    20: "wall0012.tga",
+    21: "wall0014.tga",
+    22: "wall0008.tga",
+    23: "wall0067.tga",
+    24: "wall0125.tga",
+    25: "wall0119.tga",
+    26: "wall0069.tga",
 }
 # Configurações do sistema de pontuação
 MOEDAS_POR_FASE = 30
@@ -62,10 +72,26 @@ PLAYER_SPRINT_MULTIPLIER = 1.20
 MOUSE_SENSITIVITY = 0.003  # Radianos por pixel horizontal do mouse.
 STAMINA_MAX = 100.0
 STAMINA_DRAIN_RATE = 20.0
-STAMINA_REGEN_RATE = 15.0
+STAMINA_REGEN_RATE = 30.0  # Parado: recupera tudo em cerca de 3,3 s.
+STAMINA_WALK_REGEN_RATE = 6.0  # Caminhando: recupera tudo em cerca de 16,7 s.
 MONSTER_SPEED_FACTORS = (0.60, 0.70, 0.80)
 
 # Controle: zona morta e velocidade horizontal da camera.
 GAMEPAD_DEADZONE = 0.20
 GAMEPAD_LOOK_SPEED = radians(180)
 MONSTER_SPAWN_MIN_DISTANCE = 18 * TILESIZE
+
+# IDs usados por fase; os arquivos GRID originais mantem a mesma geometria.
+PHASE_WALL_PALETTES = (
+    (17, 2, 3, 18, 19),       # Fase 1: 0001, 0032, 0046, 0108, 0109.
+    (13, 14, 15, 16),        # Fase 2: 0126, 0127, 0128, 0129.
+    (20, 21, 22, 23, 24),    # Fase 3: 0012, 0014, 0008, 0067, 0125.
+    (25, 26, 2, 7, 6, 4),   # Fase 4: 0119, 0069, 0032, 0028, 0024, 0022.
+)
+
+# Trilha especifica de cada fase (sem extensao).
+PHASE_MUSIC = ("game", "fase2", "fase3", "fase4")
+MINIMAP_CELL_SIZE = 4
+MINIMAP_MARGIN = 16
+MINIMAP_PADDING = 6
+MINIMAP_REVEAL_RADIUS = 5
