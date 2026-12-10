@@ -384,15 +384,19 @@ O projeto explora conceitos como:
 
 ## Documentação
 
-O relatório acadêmico apresenta a arquitetura do projeto, os algoritmos, as tecnologias utilizadas, a divisão de trabalho, os desafios enfrentados e as lições aprendidas durante o desenvolvimento.
+Quer conhecer o que existe por trás dos labirintos?
+
+O relatório oficial apresenta a arquitetura do jogo, os algoritmos de perseguição, a renderização em 2.5D, as tecnologias utilizadas, as contribuições da equipe e os desafios enfrentados durante o desenvolvimento.
 
 <div align="center">
 
-<!-- INSERIR AQUI O LINK PÚBLICO DO RELATÓRIO -->
+[![Relatório](https://img.shields.io/badge/ACESSAR%20RELATÓRIO%20COMPLETO-FFD447?style=for-the-badge&logo=googledrive&logoColor=21152D)](https://drive.google.com/file/d/1l7nPdNyb22taEiwSVceHfaSpZ_IDDu3M/view?usp=drive_link)
 
-![Relatório](https://img.shields.io/badge/RELATÓRIO%20DO%20PROJETO-FFD447?style=for-the-badge)
+<br>
 
-_Relatório acadêmico — Introdução à Programação, 2026.2._
+**ESCAPE-CIn PUDER — Relatório Oficial**
+
+<sub>Centro de Informática • UFPE • Introdução à Programação • 2026.2</sub>
 
 </div>
 
