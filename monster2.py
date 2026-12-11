@@ -63,7 +63,7 @@ class Monster2(Monster):
             if melhor_vizinho is None:
                 return casa_player
 
-            # NOVO: se ja chegou ao vizinho, persegue o jogador
+            # se ja chegou ao vizinho, persegue o jogador
             if melhor_vizinho == casa_monstro:
                 return casa_player
 
@@ -103,7 +103,7 @@ class Monster2(Monster):
 
         return goal
 
-    # NOVO: aumenta o custo das casas proximas ao primeiro monstro
+    # aumenta o custo das casas proximas ao primeiro monstro
     def custo_movimento(self, vizinho, tilesize):
 
         if self.outro_monstro is None:
