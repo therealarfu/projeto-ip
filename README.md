@@ -214,6 +214,8 @@ Enquanto uma criatura busca sua posição atual, a outra tenta antecipar seus mo
 
 ## Mecânicas de sobrevivência
 
+<div align="center">
+
 |     | Funcionalidade              | Descrição                                                    |
 | :-: | :-------------------------- | :----------------------------------------------------------- |
 | 🗺️  | **Exploração**              | Quatro labirintos personalizados para explorar.              |
@@ -227,8 +229,7 @@ Enquanto uma criatura busca sua posição atual, a outra tenta antecipar seus mo
 | 🎮  | **Gamepad**                 | Suporte a teclado, mouse e controle.                         |
 | 🏆  | **Pontuação**               | Acumule moedas e busque a pontuação máxima.                  |
 | 🔄  | **Segunda chance**          | Utilize suas moedas para reiniciar uma fase.                 |
-
----
+</div>
 
 ## Cada moeda conta
 
@@ -268,6 +269,28 @@ Se possuir moedas suficientes, você poderá reiniciar a fase atual sem perder t
 <img src="imagens/dialogos/ip_2.png" width="48%" alt="Universo de Introdução à Programação">
 
 _Personagens, referências acadêmicas e uma identidade visual inspirada em pixel art._
+
+</div>
+
+## Gameplay
+
+Explore os labirintos, enfrente seus perseguidores e descubra os desafios que aguardam você.
+
+<div align="center">
+
+<img src="https://github.com/user-attachments/assets/91956a4d-0fbf-4589-927b-80cf9669e4df" width="49%" alt="Gameplay CAD 1">
+<img src="https://github.com/user-attachments/assets/86d0ca4c-2936-41b5-b01d-603f41287be3" width="49%" alt="Gameplay CAD 2">
+
+<img src="https://github.com/user-attachments/assets/73822654-dfbd-4b1b-80b6-31e4dbc6f723" width="49%" alt="Gameplay SD 1">
+<img src="https://github.com/user-attachments/assets/1eb42ed5-cc09-425f-97ca-153461123363" width="49%" alt="Gameplay SD 2">
+
+<img src="https://github.com/user-attachments/assets/53a5d03d-32ee-44b0-b92c-c2f3032a687f" width="49%" alt="Gameplay MD">
+<img src="https://github.com/user-attachments/assets/07f57abc-4cd2-4de6-a7dc-49a05e7227be" width="49%" alt="Messi corrompido pelo MOD">
+
+<img src="https://github.com/user-attachments/assets/025d73a4-7ec0-48b6-82c2-1f79a0a83f1d" width="49%" alt="Gameplay IP 1">
+<img src="https://github.com/user-attachments/assets/a6c17219-b53d-4a93-8fcb-6c2f48ec9373" width="49%" alt="Gameplay IP 2">
+
+<sub>Capturas reais do ESCAPE-CIn PUDER em execução.</sub>
 
 </div>
 
@@ -368,10 +391,8 @@ O relatório oficial apresenta a arquitetura do jogo, os algoritmos de persegui�
 
 [![Relatório](https://img.shields.io/badge/ACESSAR%20RELATÓRIO%20COMPLETO-FFD447?style=for-the-badge&logo=googledrive&logoColor=21152D)](https://drive.google.com/file/d/1l7nPdNyb22taEiwSVceHfaSpZ_IDDu3M/view?usp=drive_link)
 
+<strong>ESCAPE-CIn PUDER — Relatório Oficial</strong>
 <br>
-
-**ESCAPE-CIn PUDER — Relatório Oficial**
-
 <sub>Centro de Informática • UFPE • Introdução à Programação • 2026.2</sub>
 
 </div>
