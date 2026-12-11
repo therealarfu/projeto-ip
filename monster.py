@@ -65,7 +65,7 @@ class Monster:
         indice = min(max(0, itens_coletados), len(MONSTER_SPEED_FACTORS) - 1)
         self.velocidade = velocidade_base_player * MONSTER_SPEED_FACTORS[indice]
 
-    # NOVO: custo padrao de movimentacao do primeiro monstro
+    # custo padrao de movimentacao do primeiro monstro
     def custo_movimento(self, vizinho, tilesize):
         return 1
 
